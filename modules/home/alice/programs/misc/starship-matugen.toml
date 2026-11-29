@@ -1,33 +1,46 @@
 add_newline = false
 command_timeout = 1000
 palette = "alice"
-format = "$cmd_duration[•ᴗ• ](accent)$character"
-right_format = "[✦ ](accent)$directory$git_branch$git_status$git_metrics${custom.venv}$status"
+format = "[\ue0b6](fg:seg_base)[ \uf120](bg:seg_base fg:on_seg_base)$cmd_duration$character[\ue0b0](fg:seg_base) "
+right_format = """\
+[\ue0b2](fg:seg_base)\
+$directory\
+([\ue0b2](fg:seg_git bg:seg_base)$git_branch$git_status$git_metrics[\ue0b4](fg:seg_git bg:seg_base))\
+$c$elixir$elm$golang$gradle$haskell$java$julia$maven$nodejs$bun$nim$rust$scala\
+$docker_context\
+${custom.venv}\
+$status\
+[\ue0b4](fg:seg_base)\
+"""
 
 [cmd_duration]
 min_time = 500
-format = "[$duration]($style) "
-style = "accent_dim"
+format = "[\ue0b6](fg:seg_dur bg:seg_base)[ \U000f051f $duration ](bg:seg_dur fg:on_seg_dur)[\ue0b0](fg:seg_dur bg:seg_base)"
 
 [character]
-success_symbol = "[▶︎](accent)"
-error_symbol = "[▶︎](urgent)"
-vimcmd_symbol = "[▶︎](accent_dim)"
+format = "$symbol"
+success_symbol = "[ •ᴗ• ](bg:seg_base fg:on_seg_base)"
+error_symbol = "[ \uf06a •ᴗ• ](bg:seg_base fg:on_seg_base bold)"
+vimcmd_symbol = "[ \ue62b •ᴗ• ](bg:seg_base fg:on_seg_base)"
 
 [directory]
-format = "[$path]($style)"
-style = "accent_dim"
+format = "[ ✦ $path](bg:seg_base fg:on_seg_base)"
 truncation_length = 3
 truncate_to_repo = true
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "\U000f0219 "
+"Downloads" = "\uf019 "
+"Music" = "\uf001 "
+"Pictures" = "\uf03e "
 
 [git_branch]
-format = "[ $symbol$branch]($style)"
-style = "accent_dim"
+format = "[ $symbol$branch ](bg:seg_git fg:on_seg_git)"
 symbol = "λ "
 
 [git_status]
-format = "([$all_status$ahead_behind]($style))"
-style = "accent_dim"
+format = "([$all_status$ahead_behind ](bg:seg_git fg:on_seg_git))"
 ahead = "↑${count}"
 behind = "↓${count}"
 diverged = "↕"
@@ -39,29 +52,96 @@ deleted = "-"
 [git_metrics]
 disabled = false
 only_nonzero_diffs = true
-format = "( [+$added]($added_style))( [-$deleted]($deleted_style))"
-added_style = "accent"
-deleted_style = "urgent"
+format = "([+$added ](bg:seg_git fg:on_seg_git))([-$deleted ](bg:seg_git fg:on_seg_git))"
+
+[c]
+symbol = "\ue61e "
+format = "[\ue0b2](fg:seg_lang bg:seg_base)[ $symbol($version) ](bg:seg_lang fg:on_seg_lang)[\ue0b4](fg:seg_lang bg:seg_base)"
+
+[elixir]
+symbol = "\ue275 "
+format = "[\ue0b2](fg:seg_lang bg:seg_base)[ $symbol($version) ](bg:seg_lang fg:on_seg_lang)[\ue0b4](fg:seg_lang bg:seg_base)"
+
+[elm]
+symbol = "\ue62c "
+format = "[\ue0b2](fg:seg_lang bg:seg_base)[ $symbol($version) ](bg:seg_lang fg:on_seg_lang)[\ue0b4](fg:seg_lang bg:seg_base)"
+
+[golang]
+symbol = "\ue627 "
+format = "[\ue0b2](fg:seg_lang bg:seg_base)[ $symbol($version) ](bg:seg_lang fg:on_seg_lang)[\ue0b4](fg:seg_lang bg:seg_base)"
+
+[gradle]
+format = "[\ue0b2](fg:seg_lang bg:seg_base)[ $symbol($version) ](bg:seg_lang fg:on_seg_lang)[\ue0b4](fg:seg_lang bg:seg_base)"
+
+[haskell]
+symbol = "\ue777 "
+format = "[\ue0b2](fg:seg_lang bg:seg_base)[ $symbol($version) ](bg:seg_lang fg:on_seg_lang)[\ue0b4](fg:seg_lang bg:seg_base)"
+
+[java]
+symbol = "\ue256 "
+format = "[\ue0b2](fg:seg_lang bg:seg_base)[ $symbol($version) ](bg:seg_lang fg:on_seg_lang)[\ue0b4](fg:seg_lang bg:seg_base)"
+
+[julia]
+symbol = "\ue624 "
+format = "[\ue0b2](fg:seg_lang bg:seg_base)[ $symbol($version) ](bg:seg_lang fg:on_seg_lang)[\ue0b4](fg:seg_lang bg:seg_base)"
+
+[maven]
+format = "[\ue0b2](fg:seg_lang bg:seg_base)[ $symbol($version) ](bg:seg_lang fg:on_seg_lang)[\ue0b4](fg:seg_lang bg:seg_base)"
+
+[nodejs]
+symbol = "\ue718"
+format = "[\ue0b2](fg:seg_lang bg:seg_base)[ $symbol($version) ](bg:seg_lang fg:on_seg_lang)[\ue0b4](fg:seg_lang bg:seg_base)"
+
+[bun]
+symbol = "\ue76f"
+format = "[\ue0b2](fg:seg_lang bg:seg_base)[ $symbol($version) ](bg:seg_lang fg:on_seg_lang)[\ue0b4](fg:seg_lang bg:seg_base)"
+
+[nim]
+symbol = "\U000f01a5 "
+format = "[\ue0b2](fg:seg_lang bg:seg_base)[ $symbol($version) ](bg:seg_lang fg:on_seg_lang)[\ue0b4](fg:seg_lang bg:seg_base)"
+
+[rust]
+symbol = "\ue7a8"
+format = "[\ue0b2](fg:seg_lang bg:seg_base)[ $symbol($version) ](bg:seg_lang fg:on_seg_lang)[\ue0b4](fg:seg_lang bg:seg_base)"
+
+[scala]
+symbol = "\ue737 "
+format = "[\ue0b2](fg:seg_lang bg:seg_base)[ $symbol($version) ](bg:seg_lang fg:on_seg_lang)[\ue0b4](fg:seg_lang bg:seg_base)"
+
+[docker_context]
+symbol = "\uf308 "
+format = "[\ue0b2](fg:seg_docker bg:seg_base)[ $symbol$context ](bg:seg_docker fg:on_seg_docker)[\ue0b4](fg:seg_docker bg:seg_base)"
 
 [custom.venv]
 command = "echo ♯"
 when = '[ -n "$VIRTUAL_ENV" ]'
-format = " [$output]($style)"
-style = "accent"
+format = "[\ue0b2](fg:seg_venv bg:seg_base)[ $output ](bg:seg_venv fg:on_seg_venv)[\ue0b4](fg:seg_venv bg:seg_base)"
 shell = ["bash", "-c"]
 
 [status]
 disabled = false
 success_symbol = '﹙˵¬ᴗ¬˵﹚'
 symbol = '﹙╥﹏╥﹚'
-success_style = "accent"
-failure_style = "urgent"
-format = " [$symbol]($style)"
+success_style = "bg:seg_base fg:on_seg_base"
+failure_style = "bg:seg_base fg:on_seg_base bold"
+format = "[ $symbol ]($style)"
 
 [palettes.alice]
 accent = "{{colors.primary.default.hex}}"
 accent_dim = "{{colors.primary_fixed_dim.default.hex}}"
 urgent = "{{colors.error.default.hex}}"
+seg_base = "{{colors.primary.default.hex}}"
+on_seg_base = "{{colors.on_primary.default.hex}}"
+seg_git = "{{colors.secondary.default.hex}}"
+on_seg_git = "{{colors.on_secondary.default.hex}}"
+seg_lang = "{{colors.tertiary.default.hex}}"
+on_seg_lang = "{{colors.on_tertiary.default.hex}}"
+seg_docker = "{{colors.tertiary_container.default.hex}}"
+on_seg_docker = "{{colors.on_tertiary_container.default.hex}}"
+seg_venv = "{{colors.secondary_container.default.hex}}"
+on_seg_venv = "{{colors.on_secondary_container.default.hex}}"
+seg_dur = "{{colors.tertiary_container.default.hex}}"
+on_seg_dur = "{{colors.on_tertiary_container.default.hex}}"
 
 [username]
 disabled = true
