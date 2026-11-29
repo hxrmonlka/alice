@@ -88,7 +88,7 @@
         self.custom.alice.rust
         self.custom.alice.luminaCli
         self.custom.alice.shoji
-        self.custom.alice.swayidle
+        # self.custom.alice.swayidle
 
         # Common section
         # self.custom.home-common.fastfetchConfig
