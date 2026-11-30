@@ -44,7 +44,7 @@ in {
         # dms run &
         shoji run -d
         input-remapper-control --command autoload
-        com.danklinux.dankcalendar daemon &
+        otd-daemon &
       '';
       settings = {
         # Window decoration
