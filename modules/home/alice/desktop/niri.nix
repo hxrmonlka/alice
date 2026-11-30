@@ -27,6 +27,7 @@
           ["input-remapper-control" "--command" "autoload"]
           ["dms" "run"]
           ["com.danklinux.dankcalendar" "daemon"]
+          ["otd-daemon"]
         ];
 
         xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
