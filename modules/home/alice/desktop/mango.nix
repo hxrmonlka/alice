@@ -42,7 +42,7 @@ in {
       autostart_sh = ''
         fcitx5 -r -d
         # dms run &
-        qs -d
+        shoji run -d
         input-remapper-control --command autoload
         com.danklinux.dankcalendar daemon &
       '';
@@ -170,7 +170,7 @@ in {
         ];
 
         bind = [
-          "SUPER,r,reload_config"
+          "SUPER+SHIFT,r,reload_config"
           "SUPER,o,toggleoverview"
 
           # Core window management
@@ -242,31 +242,33 @@ in {
           "SUPER+SHIFT,9,tag,9,0"
 
           # Screenshots
-          "SUPER,t,spawn,qs ipc call screenshot region"
-          "SUPER+SHIFT,t,spawn,qs ipc call screenshot fullscreen"
-          "SUPER+CTRL,t,spawn,qs ipc call screenshot window"
+          "SUPER,t,spawn,shoji screenshot region"
+          "SUPER+SHIFT,t,spawn,shoji screenshot fullscreen"
+          "SUPER+CTRL,t,spawn,shoji screenshot window"
 
           # Volume
-          "NONE,XF86AudioRaiseVolume,spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+"
-          "NONE,XF86AudioLowerVolume,spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"
+          "NONE,XF86AudioRaiseVolume,spawn,shoji osd volume 5"
+          "NONE,XF86AudioLowerVolume,spawn,shoji osd volume -5"
           "NONE,XF86AudioMute,spawn,wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
           "NONE,XF86AudioMicMute,spawn,wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
 
           # Brightness
-          "NONE,XF86MonBrightnessUp,spawn,${lib.getExe pkgs.brightnessctl} s 5%+"
-          "NONE,XF86MonBrightnessDown,spawn,${lib.getExe pkgs.brightnessctl} s 5%-"
+          "NONE,XF86MonBrightnessUp,spawn,shoji osd brightness 5"
+          "NONE,XF86MonBrightnessDown,spawn,shoji osd brightness -5"
 
           # Shoji
-          "SUPER,s,spawn,qs ipc call spotlight toggle"
-          "Super+SHIFT,m,spawn,qs ipc call media toggle"
-          "SUPER,v,spawn,qs ipc call clipboard toggle"
-          "SUPER+ALT,l,spawn,qs ipc call lock activate"
-          "CTRL+ALT,Delete,spawn,qs ipc call power toggle"
-          "SUPER+SHIFT,i,spawn,qs ipc call control toggle"
-          "SUPER+SHIFT,w,spawn,qs ipc call wallpaper toggle"
-          "SUPER,b,spawn,qs ipc call monitor toggle"
-          "SUPER,m,spawn,qs ipc call mic toggle"
-          "SUPER+SHIFT,c,spawn,qs ipc call colorpicker copy"
+          "SUPER,s,spawn,shoji spotlight toggle"
+          "Super+SHIFT,m,spawn,shoji media toggle"
+          "SUPER,v,spawn,shoji clipboard toggle"
+          "SUPER+ALT,l,spawn,shoji lock activate"
+          "CTRL+ALT,Delete,spawn,shoji power toggle"
+          "SUPER+SHIFT,i,spawn,shoji control toggle"
+          "SUPER,i,spawn,shoji island glance"
+          "SUPER+SHIFT,w,spawn,shoji wallpaper toggle"
+          "SUPER,b,spawn,shoji monitor toggle"
+          "SUPER,m,spawn,shoji mic toggle"
+          "SUPER+SHIFT,c,spawn,shoji colorpicker copy"
+          "SUPER,r,spawn_shell,shoji kill; shoji run -d"
 
           # Dank
           #          "SUPER,s,spawn,dms ipc spotlight-bar toggle"
@@ -285,7 +287,7 @@ in {
 
           # Apps
           "SUPER,w,spawn,helium"
-          "SUPER+ALT,v,spawn,virt-manager &"
+          "SUPER+ALT,v,spawn,virt-manager"
           "SUPER,c,spawn,zeditor"
           "SUPER+ALT,w,spawn,zen-beta"
           "SUPER,d,spawn,discord"

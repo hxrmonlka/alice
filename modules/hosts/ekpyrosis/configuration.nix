@@ -42,7 +42,7 @@
       self.custom.hardwareModules.otdSettings
 
       # Misc
-      self.nixosModules.shojiGreeter
+      inputs.shoji.nixosModules.default
       self.nixosModules.mangoWC
       self.nixosModules.lumina-browser-settings
       self.nixosModules.helium-theme
@@ -87,8 +87,8 @@
         self.custom.alice.mangoConfig
         self.custom.alice.rust
         self.custom.alice.luminaCli
-        self.custom.alice.swayidle
-        self.custom.alice.shojiGreeterSync
+        self.custom.alice.shoji
+        # self.custom.alice.swayidle
 
         # Common section
         # self.custom.home-common.fastfetchConfig

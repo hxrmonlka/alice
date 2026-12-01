@@ -28,15 +28,24 @@
       ga = "git add .";
       gp = "git push";
       anic = "ani-cli -c";
+      nbuild-shoji = "nh os switch --override-input shoji path:/home/alice/Projects/shoji";
+      nbuild-lumina = "nh os switch --override-input lumina path:/home/alice/Projects/lumina";
+      nbuild-local = "nh os switch --override-input shoji path:/home/alice/Projects/shoji --override-input lumina path:/home/alice/Projects/lumina";
     };
     programs = {
       nushell = {
         enable = true;
         loadSessionVariables = true;
         environmentVariables.CARAPACE_BRIDGES = "zsh,fish,bash";
+        plugins = with pkgs.nushellPlugins; [
+          skim
+          query
+          formats
+        ];
         settings = {
           show_banner = false;
           highlight_resolved_externals = true;
+          show_hints = false;
         };
         shellAliases = {
           igr = "ignore --stderr";
@@ -48,6 +57,8 @@
             mkdir $folder_name
             ^tar -xvf $archive -C $folder_name
           }
+
+          idx init $nu.home-dir --no-content-indexing | ignore
 
           print ">>> Current mode: nushell"
           print ">>> ls is replaced by eza."
