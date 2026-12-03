@@ -169,6 +169,9 @@ in {
           "id:9,layout_name:scroller"
         ];
 
+        # Circle layout
+        circle_layout = "tile,scroller";
+
         bind = [
           "SUPER+SHIFT,r,reload_config"
           "SUPER,o,toggleoverview"

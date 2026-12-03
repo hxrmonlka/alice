@@ -1524,11 +1524,11 @@
         "quickshell": "quickshell_2"
       },
       "locked": {
-        "lastModified": 1795864256,
-        "narHash": "sha256-QLE12AMWxkh0sglokM4hF3DGbmgiRWYGqvdfW01dCls=",
+        "lastModified": 1796303044,
+        "narHash": "sha256-ecBzEm+B9TwsdBInREo+csk/LCLYJjcvhzaQQj4SOAw=",
         "owner": "hxrmonlka",
         "repo": "shoji",
-        "rev": "a98867b658a395ec2693f58b464028814f214153",
+        "rev": "9760a2129b5344963282e2207c7e52e91bcf1cff",
         "type": "github"
       },
       "original": {
