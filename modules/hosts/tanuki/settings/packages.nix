@@ -20,7 +20,6 @@
       pciutils
       quickshell
       zenity
-      discord
     ];
     nixpkgs.config.allowUnfree = lib.mkForce true;
   };
