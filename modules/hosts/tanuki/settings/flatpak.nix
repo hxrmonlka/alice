@@ -7,7 +7,7 @@
         "org.vinegarhq.Sober"
         "com.obsproject.Studio"
         "io.github.shiftey.Desktop"
-        "org.equicord.equibop"
+        "dev.vencord.Vesktop"
       ];
     };
   };
