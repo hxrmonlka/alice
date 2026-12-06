@@ -81,6 +81,7 @@
       greetd
       inputs.lumina.packages.${pkgs.stdenv.hostPlatform.system}.coderabbit-cli
       nautilus
+      inputs.lumina.packages.${pkgs.stdenv.hostPlatform.system}.darling
     ];
     nixpkgs = {
       config = {
