@@ -3,7 +3,7 @@
   inputs,
   ...
 }: {
-  flake.custom.ekpyrosis.networking = _: {
+  flake.custom.chrysopoeia.networking = _: {
     networking = {
       firewall.trustedInterfaces = ["virbr0"];
       hostName = "chrysopoeia";
