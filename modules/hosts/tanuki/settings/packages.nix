@@ -19,6 +19,8 @@
       inputs.lumina.packages.${pkgs.stdenv.hostPlatform.system}.sklauncher
       pciutils
       quickshell
+      zenity
+      discord
     ];
     nixpkgs.config.allowUnfree = lib.mkForce true;
   };

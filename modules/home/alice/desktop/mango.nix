@@ -44,7 +44,7 @@ in {
         # dms run &
         shoji run -d
         input-remapper-control --command autoload
-        com.danklinux.dankcalendar daemon &
+        otd-daemon &
       '';
       settings = {
         # Window decoration
@@ -168,6 +168,9 @@ in {
           "id:8,layout_name:scroller"
           "id:9,layout_name:scroller"
         ];
+
+        # Circle layout
+        circle_layout = "tile,scroller";
 
         bind = [
           "SUPER+SHIFT,r,reload_config"
