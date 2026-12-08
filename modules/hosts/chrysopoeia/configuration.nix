@@ -10,6 +10,12 @@
       (inputs.lumina.lib.signatures.mkHostSignature "chrysopoeia")
 
       # Self section
+      self.custom.chrysopoeia.packages
+      self.custom.chrysopoeia.fonts
+      self.custom.chrysopoeia.userSystemConfig
+      self.custom.chrysopoeia.programs
+      self.custom.chrysopoeia.networking
+      self.custom.chrysopoeia.flatpaks
     ];
     system.stateVersion = "26.11";
   };
