@@ -12,6 +12,8 @@
       self.custom.commonModules.systemServices
     ];
 
+    shoji.greeter.enable = true;
+
     systemd.services.libvirt-default-network = {
       # Supposedly for activating libvirt since /etc gets reset upon rebuilds.
       description = "Start libvirt default network";
