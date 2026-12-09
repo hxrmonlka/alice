@@ -16,6 +16,12 @@
       self.custom.chrysopoeia.programs
       self.custom.chrysopoeia.networking
       self.custom.chrysopoeia.flatpaks
+      self.custom.chrysopoeia.inputMethod
+      self.custom.chrysopoeia.gamingOverride
+      self.custom.chrysopoeia.locales
+      self.custom.chrysopoeia.servicesOverride
+      self.custom.chrysopoeia.environment
+      self.custom.chrysopoeia.bootOverride
     ];
     system.stateVersion = "26.11";
   };
