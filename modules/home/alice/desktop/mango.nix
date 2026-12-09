@@ -289,10 +289,10 @@ in {
           #          "SUPER,m,spawn,dms ipc mic mute"
 
           # Apps
-          "SUPER,w,spawn,helium"
+          "SUPER,w,spawn,zen-beta"
           "SUPER+ALT,v,spawn,virt-manager"
           "SUPER,c,spawn,zeditor"
-          "SUPER+ALT,w,spawn,zen-beta"
+          "SUPER+ALT,w,spawn,helium"
           "SUPER,d,spawn,discord"
           "SUPER,e,spawn,${lib.getExe pkgs.nautilus}"
         ];
