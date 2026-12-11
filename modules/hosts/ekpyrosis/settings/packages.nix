@@ -83,6 +83,7 @@
       nautilus
       inputs.lumina.packages.${pkgs.stdenv.hostPlatform.system}.darling
       inputs.lumina.packages.${pkgs.stdenv.hostPlatform.system}.sunbird
+      inputs.lumina.packages.${pkgs.stdenv.hostPlatform.system}.discord-phoenix
     ];
     nixpkgs = {
       config = {
