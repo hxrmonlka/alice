@@ -715,11 +715,11 @@
         "wrapper-modules": "wrapper-modules"
       },
       "locked": {
-        "lastModified": 1796638927,
-        "narHash": "sha256-/SNUqqW07FB8+uNA1QKXfOlxQkmbJrvUsSUEy2mQKwc=",
+        "lastModified": 1796991742,
+        "narHash": "sha256-AyMN8cx85Swne+FDnjzhEZYQXsVsGpkxS5JB/3taOKQ=",
         "owner": "hxrmonlka",
         "repo": "lumina",
-        "rev": "7e7dadacebea5ded1e5f4e555bbb1e5b583dec32",
+        "rev": "d1b999dd4fa584595e57ccd04c094719ff47b71c",
         "type": "github"
       },
       "original": {
@@ -1524,11 +1524,11 @@
         "quickshell": "quickshell_2"
       },
       "locked": {
-        "lastModified": 1796708901,
-        "narHash": "sha256-4iuFF0Fm5iL/cdUi8uOmLhhMQqICSbojpmNthPTyEB4=",
+        "lastModified": 1796985157,
+        "narHash": "sha256-HhPCgkV+SDkJt7iHOZvEvB1DyUxPU+GfQmfpRjwsTr4=",
         "owner": "hxrmonlka",
         "repo": "shoji",
-        "rev": "bc51ffa0d18a06b50d066071c2a82b448ececac7",
+        "rev": "090c655172c6ce0279ada80c780690c9765d9524",
         "type": "github"
       },
       "original": {
