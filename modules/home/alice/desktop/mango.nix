@@ -293,7 +293,7 @@ in {
           "SUPER+ALT,v,spawn,virt-manager"
           "SUPER,c,spawn,zeditor"
           "SUPER+ALT,w,spawn,helium"
-          "SUPER,d,spawn,discord"
+          "SUPER,d,spawn,sunbird"
           "SUPER,e,spawn,${lib.getExe pkgs.nautilus}"
         ];
 
