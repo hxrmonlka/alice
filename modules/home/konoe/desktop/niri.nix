@@ -41,7 +41,7 @@
           };
 
           touchpad = {
-            off = _: {};
+            #            off = _: {};
             tap = _: {};
             natural-scroll = _: {};
             dwt = _: {};

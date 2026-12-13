@@ -21,6 +21,7 @@
       quickshell
       zenity
       discord
+      proton-vpn
     ];
     nixpkgs.config.allowUnfree = lib.mkForce true;
   };
