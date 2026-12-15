@@ -177,7 +177,8 @@ in {
           "SUPER,o,toggleoverview"
 
           # Core window management
-          "SUPER,Return,spawn,${lib.getExe pkgs.kitty}"
+          "SUPER,Return,spawn,${lib.getExe pkgs.kitty} --override shell=${lib.getExe pkgs.fish}"
+          "SUPER+SHIFT,Return,spawn,${lib.getExe pkgs.kitty} --override shell=${lib.getExe pkgs.nushell}"
           "SUPER,q,killclient"
           "SUPER,f,togglemaximizescreen"
           "SUPER,g,togglefullscreen"
