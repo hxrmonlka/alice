@@ -6,6 +6,8 @@
     xdg.configFile."matugen/templates/millennium.css".source = ./misc/millennium-matugen.css;
     xdg.configFile."matugen/templates/nushell.nu".source = ./misc/nushell-matugen.nu;
     xdg.configFile."nushell/autoload/.keep".text = "";
+    xdg.configFile."matugen/templates/fish.fish".source = ./misc/fish-matugen.fish;
+    xdg.configFile."fish/conf.d/.keep".text = "";
 
     xdg.configFile."matugen/config.toml".text = ''
       [config]
@@ -19,6 +21,10 @@
       [templates.nushell]
       input_path = '${config.xdg.configHome}/matugen/templates/nushell.nu'
       output_path = '${config.xdg.configHome}/nushell/autoload/matugen-theme.nu'
+
+      [templates.fish]
+      input_path = '${config.xdg.configHome}/matugen/templates/fish.fish'
+      output_path = '${config.xdg.configHome}/fish/conf.d/matugen-theme.fish'
 
       [templates.millennium]
       input_path = '${config.xdg.configHome}/matugen/templates/millennium.css'
