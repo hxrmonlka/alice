@@ -14,14 +14,14 @@
       overlays = [
         inputs.nix-cachyos-kernel.overlays.pinned
         inputs.rust-overlay.overlays.default
-        (final: prev: {
+        (_: prev: {
           openldap = prev.openldap.overrideAttrs {doCheck = false;};
         })
-        (final: prev: {
+        (_: prev: {
           breakpad = inputs.lumina.lib.patches.breakpad prev.breakpad;
         })
-        (final: prev: {
-          lazarus-qt6 = prev.lazarus-qt6.overrideAttrs (old: {
+        (_: prev: {
+          lazarus-qt6 = prev.lazarus-qt6.overrideAttrs (_: {
             postInstall = let
               ldFlags = ''$(echo "$NIX_LDFLAGS" | sed -re 's/-rpath [^ ]+//g' | tr -s ' ' | sed -re 's/(^ *| *$)//g')'';
             in ''

@@ -7,8 +7,6 @@
   }: let
     home = config.home.homeDirectory;
     mod = "Mod4";
-    modCtrl = "${mod}+Ctrl";
-    modAlt = "${mod}+Alt";
     modShift = "${mod}+Shift";
     terminal = "kitty";
     resizeStep = "40px";
