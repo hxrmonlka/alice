@@ -1,0 +1,259 @@
+name: Nix validation
+
+on:
+  workflow_call:
+    inputs:
+      flake-lock-artifact:
+        description: Name of the artifact holding an updated flake.lock to validate in place of the checked-out one
+        required: false
+        type: string
+        default: ""
+    secrets:
+      github_token:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  flake-check:
+    name: Flake check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.github_token }}
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            accept-flake-config = true
+            max-jobs = auto
+
+      - name: Overlay flake.lock from artifact
+        if: ${{ inputs.flake-lock-artifact != '' }}
+        uses: actions/download-artifact@v5
+        with:
+          name: ${{ inputs.flake-lock-artifact }}
+          path: .
+
+      - name: Verify expected flake outputs
+        run: |
+          set -euo pipefail
+          trap 'echo "==> Diagnostics after failure"; nix flake metadata --no-write-lock-file || true' ERR
+          echo "==> Flake metadata"
+          nix flake metadata --no-write-lock-file
+          echo ""
+          echo "==> nixosConfigurations"
+          nixos_hosts="$(nix eval --json .#nixosConfigurations --apply 'builtins.attrNames' | jq -r '.[]' | sort)"
+          echo "${nixos_hosts}"
+          expected_hosts="$(printf '%s\n' ekpyrosis tanuki | sort)"
+          if [[ "${nixos_hosts}" != "${expected_hosts}" ]]; then
+            echo "::error::nixosConfigurations do not match the supported NixOS hosts (ekpyrosis tanuki)"
+            echo "Found: $(echo "${nixos_hosts}" | tr '\n' ' ')"
+            echo "Expected: $(echo "${expected_hosts}" | tr '\n' ' ')"
+            exit 1
+          fi
+          echo ""
+          echo "==> homeConfigurations"
+          home_configs="$(nix eval --json .#homeConfigurations --apply 'builtins.attrNames' | jq -r '.[]' | sort)"
+          echo "${home_configs}"
+          expected_homes="$(printf '%s\n' 'yianyi@kobo' | sort)"
+          if [[ "${home_configs}" != "${expected_homes}" ]]; then
+            echo "::error::homeConfigurations do not match the supported standalone Home Manager targets (yianyi@kobo)"
+            echo "Found: $(echo "${home_configs}" | tr '\n' ' ')"
+            echo "Expected: $(echo "${expected_homes}" | tr '\n' ' ')"
+            exit 1
+          fi
+
+      - name: Evaluate NixOS host derivations
+        run: |
+          set -euo pipefail
+          for host in ekpyrosis tanuki; do
+            echo "==> Evaluating nixosConfigurations.${host}.config.system.build.toplevel"
+            nix path-info --derivation ".#nixosConfigurations.${host}.config.system.build.toplevel"
+          done
+
+      - name: Evaluate Home Manager derivation (kobo)
+        run: |
+          set -euo pipefail
+          echo "==> Evaluating homeConfigurations.\"yianyi@kobo\".activationPackage"
+          nix path-info --derivation '.#homeConfigurations."yianyi@kobo".activationPackage'
+
+      - name: Flake check (evaluation only)
+        run: |
+          set -euo pipefail
+          echo "==> nix flake check --no-build"
+          nix flake check --no-build --print-build-logs
+
+  alejandra:
+    name: Alejandra
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.github_token }}
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            accept-flake-config = true
+            max-jobs = auto
+
+      - name: Overlay flake.lock from artifact
+        if: ${{ inputs.flake-lock-artifact != '' }}
+        uses: actions/download-artifact@v5
+        with:
+          name: ${{ inputs.flake-lock-artifact }}
+          path: .
+
+      - name: Build Alejandra from the pinned package set
+        run: |
+          set -euo pipefail
+          echo "==> Building .#formatter.x86_64-linux"
+          nix build .#formatter.x86_64-linux
+          echo "==> Formatter: $(./result/bin/alejandra --version)"
+
+      - name: Check Nix formatting
+        run: |
+          set -euo pipefail
+          echo "==> alejandra --check ."
+          ./result/bin/alejandra --check .
+
+  statix:
+    name: Statix
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.github_token }}
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            accept-flake-config = true
+            max-jobs = auto
+
+      - name: Overlay flake.lock from artifact
+        if: ${{ inputs.flake-lock-artifact != '' }}
+        uses: actions/download-artifact@v5
+        with:
+          name: ${{ inputs.flake-lock-artifact }}
+          path: .
+
+      - name: Build Statix from the pinned nixpkgs
+        run: |
+          set -euo pipefail
+          rev="$(jq -r '.nodes.nixpkgs.locked.rev // empty' flake.lock)"
+          owner="$(jq -r '.nodes.nixpkgs.locked.owner // empty' flake.lock)"
+          repo="$(jq -r '.nodes.nixpkgs.locked.repo // empty' flake.lock)"
+          if [[ -z "${rev}" || -z "${owner}" || -z "${repo}" ]]; then
+            echo "::error::Could not read the pinned nixpkgs revision from flake.lock"
+            exit 1
+          fi
+          echo "==> Building statix from github:${owner}/${repo}/${rev} (pinned in flake.lock)"
+          nix build "github:${owner}/${repo}/${rev}#statix"
+
+      - name: Run statix check
+        run: |
+          set -euo pipefail
+          echo "==> statix check ."
+          ./result/bin/statix check .
+
+  deadnix:
+    name: Deadnix
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.github_token }}
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            accept-flake-config = true
+            max-jobs = auto
+
+      - name: Overlay flake.lock from artifact
+        if: ${{ inputs.flake-lock-artifact != '' }}
+        uses: actions/download-artifact@v5
+        with:
+          name: ${{ inputs.flake-lock-artifact }}
+          path: .
+
+      - name: Build Deadnix from the pinned nixpkgs
+        run: |
+          set -euo pipefail
+          rev="$(jq -r '.nodes.nixpkgs.locked.rev // empty' flake.lock)"
+          owner="$(jq -r '.nodes.nixpkgs.locked.owner // empty' flake.lock)"
+          repo="$(jq -r '.nodes.nixpkgs.locked.repo // empty' flake.lock)"
+          if [[ -z "${rev}" || -z "${owner}" || -z "${repo}" ]]; then
+            echo "::error::Could not read the pinned nixpkgs revision from flake.lock"
+            exit 1
+          fi
+          echo "==> Building deadnix from github:${owner}/${repo}/${rev} (pinned in flake.lock)"
+          nix build "github:${owner}/${repo}/${rev}#deadnix"
+          echo "==> Tool: $(./result/bin/deadnix --version)"
+
+      - name: Run deadnix check
+        run: |
+          set -euo pipefail
+          echo "==> deadnix --fail --no-lambda-pattern-names ."
+          ./result/bin/deadnix --fail --no-lambda-pattern-names .
+
+  build-hosts:
+    name: Build ${{ matrix.host }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [ekpyrosis, tanuki]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.github_token }}
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            accept-flake-config = true
+            max-jobs = auto
+
+      - name: Overlay flake.lock from artifact
+        if: ${{ inputs.flake-lock-artifact != '' }}
+        uses: actions/download-artifact@v5
+        with:
+          name: ${{ inputs.flake-lock-artifact }}
+          path: .
+
+      - name: Build ${{ matrix.host }} system closure
+        run: |
+          set -euo pipefail
+          echo "==> Building nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel"
+          nix build ".#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel" --print-build-logs
+          echo "==> ${{ matrix.host }} built: $(readlink ./result)"
