@@ -21,6 +21,22 @@
           breakpad = inputs.lumina.lib.patches.breakpad prev.breakpad;
         })
         (_: prev: {
+          millennium = prev.millennium.overrideAttrs (finalAttrs: old: {
+            version = "3.7.0";
+            src = prev.fetchFromGitHub {
+              owner = "SteamClientHomebrew";
+              repo = "Millennium";
+              tag = "v${finalAttrs.version}";
+              hash = "sha256-W7QYDRVxsAAxHIDlwDmDrpIiS3jAGiDT52vkL9Ji1pY=";
+            };
+            cargoDeps = prev.rustPlatform.fetchCargoVendor {
+              inherit (finalAttrs) src;
+              inherit (old) cargoRoot;
+              hash = "sha256-S3ScLyZQiCFE6oOG83x8HH/OShhOby3z29e9xgvVcdw=";
+            };
+          });
+        })
+        (_: prev: {
           lazarus-qt6 = prev.lazarus-qt6.overrideAttrs (_: {
             postInstall = let
               ldFlags = ''$(echo "$NIX_LDFLAGS" | sed -re 's/-rpath [^ ]+//g' | tr -s ' ' | sed -re 's/(^ *| *$)//g')'';
