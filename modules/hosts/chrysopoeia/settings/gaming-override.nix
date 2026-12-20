@@ -10,6 +10,6 @@
   }: {
     imports = [self.nixosModules.gamingSettings];
 
-    programs.steam.package = lib.mkForce pkgs.millennium-steam;
+    programs.steam.package = lib.mkForce pkgs.steamWithMillennium;
   };
 }
