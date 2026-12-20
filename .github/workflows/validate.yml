@@ -52,7 +52,7 @@ jobs:
           echo "==> nixosConfigurations"
           nixos_hosts="$(nix eval --json .#nixosConfigurations --apply 'builtins.attrNames' | jq -r '.[]' | sort)"
           echo "${nixos_hosts}"
-          expected_hosts="$(printf '%s\n' ekpyrosis tanuki | sort)"
+          expected_hosts="$(printf '%s\n' chrysopoeia ekpyrosis tanuki | sort)"
           if [[ "${nixos_hosts}" != "${expected_hosts}" ]]; then
             echo "::error::nixosConfigurations do not match the supported NixOS hosts (ekpyrosis tanuki)"
             echo "Found: $(echo "${nixos_hosts}" | tr '\n' ' ')"
@@ -228,7 +228,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        host: [ekpyrosis, tanuki]
+        host: [chrysopoeia, ekpyrosis, tanuki]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7

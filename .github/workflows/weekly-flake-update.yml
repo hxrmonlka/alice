@@ -87,7 +87,7 @@ jobs:
 
             The reusable CI validation suite passed on this lock before this PR
             was opened: flake check (evaluation), Alejandra, Statix, Deadnix,
-            and the Ekpyrosis and Tanuki NixOS builds.
+            and the Ekpyrosis, Tanuki, and Chrysopoeia NixOS builds.
           branch: ci/weekly-flake-update
           base: test-den
           delete-branch: true
