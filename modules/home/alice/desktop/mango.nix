@@ -170,7 +170,7 @@ in {
         ];
 
         # Circle layout
-        circle_layout = "tile,scroller";
+        circle_layout = "dwindle,scroller";
 
         bind = [
           "SUPER+SHIFT,r,reload_config"
