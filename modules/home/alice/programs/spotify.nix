@@ -13,12 +13,12 @@
   }: let
     system = pkgs.stdenv.hostPlatform.system;
     spicePkgs = inputs.spicetify-nix.legacyPackages.${system};
-    isEkpyrosis = ((osConfig.networking or {}).hostName or "") == "ekpyrosis";
+    isChrysopoeia = ((osConfig.networking or {}).hostName or "") == "chrysopoeia";
   in {
     imports = [inputs.lumina.homeModules.spicetify-live];
 
     config = lib.mkMerge [
-      (lib.mkIf isEkpyrosis {
+      (lib.mkIf isChrysopoeia {
         programs.spicetify.enable = false;
 
         home.packages = [
@@ -67,7 +67,7 @@
           watchColors = true;
         };
       })
-      (lib.mkIf (!isEkpyrosis) {
+      (lib.mkIf (!isChrysopoeia) {
         programs.spicetify = {
           enable = true;
           enabledExtensions = with spicePkgs.extensions; [
