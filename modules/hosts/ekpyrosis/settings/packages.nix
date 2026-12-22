@@ -12,6 +12,7 @@
       self.custom.commonModules.nixSettings
     ];
     environment.systemPackages = with pkgs; [
+      opencode-desktop
       wget
       nix-output-monitor
       nix-eval-jobs
