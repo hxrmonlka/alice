@@ -715,11 +715,11 @@
         "wrapper-modules": "wrapper-modules"
       },
       "locked": {
-        "lastModified": 1797511648,
-        "narHash": "sha256-7YjzfRN8jnrCHUy5Tm9apKNGGXzAvC2ZjLTInHCCups=",
+        "lastModified": 1797916226,
+        "narHash": "sha256-Uhl+e5KIR63TvNd1qnodB8I4zbEaFaNGC61/e5/Sc5A=",
         "owner": "hxrmonlka",
         "repo": "lumina",
-        "rev": "06a8d2c76331dc6c26ad92d7e06b00a4a866931e",
+        "rev": "980f20929f2d354ae2fd78303a0172787010fbd4",
         "type": "github"
       },
       "original": {
