@@ -54,7 +54,7 @@ jobs:
           echo "${nixos_hosts}"
           expected_hosts="$(printf '%s\n' chrysopoeia ekpyrosis tanuki | sort)"
           if [[ "${nixos_hosts}" != "${expected_hosts}" ]]; then
-            echo "::error::nixosConfigurations do not match the supported NixOS hosts (ekpyrosis tanuki)"
+            echo "::error::nixosConfigurations do not match the supported NixOS hosts (chrysopoeia ekpyrosis tanuki)"
             echo "Found: $(echo "${nixos_hosts}" | tr '\n' ' ')"
             echo "Expected: $(echo "${expected_hosts}" | tr '\n' ' ')"
             exit 1
@@ -74,7 +74,7 @@ jobs:
       - name: Evaluate NixOS host derivations
         run: |
           set -euo pipefail
-          for host in ekpyrosis tanuki; do
+          for host in chrysopoeia ekpyrosis tanuki; do
             echo "==> Evaluating nixosConfigurations.${host}.config.system.build.toplevel"
             nix path-info --derivation ".#nixosConfigurations.${host}.config.system.build.toplevel"
           done
