@@ -96,12 +96,12 @@
             };
           };
           window-open = {
-            duration-ms = 750;
+            duration-ms = 500;
             curve = "ease-out-cubic";
             custom-shader = builtins.readFile ./niri/shaders/window-open.glsl;
           };
           window-close = {
-            duration-ms = 750;
+            duration-ms = 500;
             curve = "ease-out-cubic";
             custom-shader = builtins.readFile ./niri/shaders/window-close.glsl;
           };
