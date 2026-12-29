@@ -10,7 +10,7 @@
   }: {
     environment = {
       sessionVariables.GST_PLUGIN_SYSTEM_PATH_1_0 = lib.makeSearchPath "lib/gstreamer-1.0" (
-        with pkgs; [
+        with pkgs.gst_all_1; [
           gstreamer
           gst-plugins-base
           gst-plugins-good
