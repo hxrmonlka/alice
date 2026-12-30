@@ -243,6 +243,8 @@ jobs:
             experimental-features = nix-command flakes
             accept-flake-config = true
             max-jobs = auto
+            extra-substituters = https://cache.lantian.pub/lantian https://cache.manic.systems https://noctalia.cachix.org
+            extra-trusted-public-keys = lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ= cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s= noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=
 
       - name: Overlay flake.lock from artifact
         if: ${{ inputs.flake-lock-artifact != '' }}
