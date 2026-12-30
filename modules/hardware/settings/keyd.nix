@@ -35,10 +35,10 @@
       services.keyd.enable = true;
 
       environment.etc = lib.listToAttrs (map (id:
-        lib.nameValuePair (confName id) {
-          source = mkDisabledConf id;
-        })
-      cfg.disabledKeyboards);
+          lib.nameValuePair (confName id) {
+            source = mkDisabledConf id;
+          })
+        cfg.disabledKeyboards);
 
       systemd.services.keyd.restartTriggers = map (id: config.environment.etc.${confName id}.source) cfg.disabledKeyboards;
     };
