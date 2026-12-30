@@ -21,6 +21,19 @@
           breakpad = inputs.lumina.lib.patches.breakpad prev.breakpad;
         })
         (_: prev: {
+          xdg-desktop-portal = prev.xdg-desktop-portal.overrideAttrs (old: {
+            preCheck =
+              (old.preCheck or "")
+              + ''
+                # Nested Bubblewrap cannot configure loopback inside the Nix
+                # build sandbox. Upstream provides test-only opt-outs; runtime
+                # validation remains sandboxed.
+                export XDP_VALIDATE_ICON_INSECURE=1
+                export XDP_VALIDATE_SOUND_INSECURE=1
+              '';
+          });
+        })
+        (_: prev: {
           millennium = prev.millennium.overrideAttrs (finalAttrs: old: {
             version = "3.7.0";
             src = prev.fetchFromGitHub {

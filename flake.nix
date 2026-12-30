@@ -20,8 +20,10 @@
       inputs.shoji.follows = "shoji";
     };
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+    # The original host requires authentication for anonymous fetches; use
+    # the official GitHub mirror at the same locked revision and narHash.
     quickshell = {
-      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
+      url = "git+https://github.com/quickshell-mirror/quickshell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
@@ -61,6 +63,7 @@
     };
     shoji = {
       url = "github:hxrmonlka/shoji/eup";
+      inputs.quickshell.follows = "quickshell";
     };
     # --------------------------------Resources------------------------------------------
     cursor-themes = {
