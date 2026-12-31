@@ -118,6 +118,20 @@ nix run github:nix-community/home-manager -- switch --flake /path/to/alice#myuse
 ```
 
 You might want to also set `programs.home-manager.enable` to `true` on the way. 
+
+### Void Linux (kobo / yami + Niri)
+
+On a fresh Void Linux install, log in as `yianyi` (a `wheel` user with sudo) and run:
+
+```bash
+git clone --branch test-den https://github.com/hxrmonlka/alice.git
+cd alice
+./scripts/setup-void.sh
+sudo reboot
+```
+
+The script can also be run without a checkout (`curl -fsSL https://raw.githubusercontent.com/hxrmonlka/alice/test-den/scripts/setup-void.sh | bash`); it will clone the repo to `~/alice`. It installs the Void bootstrap packages, enables `dbus`, `elogind`, and `nix-daemon`, installs the kobo Nix config, applies `yianyi@kobo` with Home Manager, runs `kobo-yami-setup` for the desktop/greeter, and sets up the boot-time `/run/opengl-driver` link. The yami login screen starts on the next boot.
+
 ## License
 
 Alice is licensed under the [BSD 3-Clause License](LICENSE).
