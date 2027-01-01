@@ -183,6 +183,7 @@
               install -Dm644 ${pamLink} /etc/runit/core-services/91-kobo-nix-pam.sh
               . /etc/runit/core-services/91-kobo-nix-pam.sh
               install -Dm755 ${session} /usr/local/bin/kobo-niri-session
+              ln -sfn ${niri} /nix/var/nix/gcroots/kobo-niri-session
               install -Dm644 ${desktopEntry} /usr/local/share/wayland-sessions/niri.desktop
               mkdir -p /etc/pipewire/pipewire.conf.d
               ln -sfn /usr/share/examples/wireplumber/10-wireplumber.conf /etc/pipewire/pipewire.conf.d/

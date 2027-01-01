@@ -81,6 +81,19 @@ jobs:
           persist-credentials: true
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Verify test-den has not advanced since lock generation
+        env:
+          EXPECTED_SHA: ${{ needs.update-lock.outputs.source-sha }}
+        run: |
+          set -euo pipefail
+          actual_sha="$(git rev-parse HEAD)"
+          echo "==> Source revision the lock was generated and validated from: ${EXPECTED_SHA}"
+          echo "==> Current test-den revision: ${actual_sha}"
+          if [ "${actual_sha}" != "${EXPECTED_SHA}" ]; then
+            echo "::error::test-den advanced after lock generation and validation (validated ${EXPECTED_SHA}, current ${actual_sha}); refusing to apply the validated lock to a different source revision"
+            exit 1
+          fi
+
       - name: Download updated flake.lock
         uses: actions/download-artifact@v5
         with:

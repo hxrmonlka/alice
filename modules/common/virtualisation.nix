@@ -42,6 +42,7 @@
     systemd.services.waydroid-houdini-resync = {
       description = "Restart the Waydroid container so Lumina's Houdini sync runs after initialization";
       serviceConfig.Type = "oneshot";
+      serviceConfig.RemainAfterExit = true;
       script = ''
         if ! grep -q 'ro.dalvik.vm.native.bridge' /var/lib/waydroid/waydroid.cfg; then
           if systemctl is-active --quiet waydroid-container.service; then

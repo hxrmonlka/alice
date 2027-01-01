@@ -129,6 +129,7 @@ Clone the repo and rebuild your system:
 
 ```bash
 git clone --branch test-den https://github.com/hxrmonlka/alice.git ~/alice-project/alice
+cd ~/alice-project/alice
 nh os switch
 ```
 
