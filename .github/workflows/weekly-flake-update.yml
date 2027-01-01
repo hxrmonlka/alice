@@ -18,6 +18,8 @@ jobs:
     name: Update flake.lock
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      source-sha: ${{ steps.source-sha.outputs.sha }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -25,6 +27,14 @@ jobs:
           ref: test-den
           persist-credentials: true
           token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Record checked out source revision
+        id: source-sha
+        run: |
+          set -euo pipefail
+          sha="$(git rev-parse HEAD)"
+          echo "==> Source revision the lock is generated from: ${sha}"
+          echo "sha=${sha}" >> "$GITHUB_OUTPUT"
 
       - name: Install Nix
         uses: cachix/install-nix-action@v31
@@ -54,6 +64,7 @@ jobs:
     uses: ./.github/workflows/validate.yml
     with:
       flake-lock-artifact: flake-lock
+      source-revision: ${{ needs.update-lock.outputs.source-sha }}
     secrets:
       access_token: ${{ secrets.GITHUB_TOKEN }}
 

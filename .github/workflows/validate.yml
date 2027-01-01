@@ -8,6 +8,11 @@ on:
         required: false
         type: string
         default: ""
+      source-revision:
+        description: Git revision of the source the flake.lock under validation was generated from; falls back to github.sha when empty
+        required: false
+        type: string
+        default: ""
     secrets:
       access_token:
         required: false
@@ -24,6 +29,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.source-revision != '' && inputs.source-revision || github.sha }}
           persist-credentials: false
 
       - name: Install Nix
@@ -99,6 +105,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.source-revision != '' && inputs.source-revision || github.sha }}
           persist-credentials: false
 
       - name: Install Nix
@@ -138,6 +145,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.source-revision != '' && inputs.source-revision || github.sha }}
           persist-credentials: false
 
       - name: Install Nix
@@ -183,6 +191,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.source-revision != '' && inputs.source-revision || github.sha }}
           persist-credentials: false
 
       - name: Install Nix
@@ -233,6 +242,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.source-revision != '' && inputs.source-revision || github.sha }}
           persist-credentials: false
 
       - name: Install Nix
