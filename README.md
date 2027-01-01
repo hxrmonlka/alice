@@ -81,35 +81,42 @@ This is a basic example of what Alice currently contains, preferably focusing on
 ├── flake.nix              # mkFlake + import-tree ./modules
 ├── flake.lock
 ├── modules/
-│   ├── systems           # Nix declarations for other systems
-│   ├── parts.nix          # flake.custom.* namespace declarations
+│   ├── systems/           # Nix declarations for other systems
+│   │   └── parts.nix        # flake.custom.system-modules + flake.custom.kobo
+│   ├── parts.nix          # Supported systems declaration
 │   ├── common/             # Shared NixOS config (boot, fonts, services, nix settings)
+│   │   ├── parts.nix        # flake.custom.commonModules
 │   │   └── home/            # Shared Home Manager config
 │   ├── cursor-themes.nix
 │   ├── gaming/              # Gaming packages and settings
 │   ├── hardware/            # Hardware, driver, and hardware-profile modules
+│   │   └── parts.nix        # flake.custom.hardwareModules
 │   ├── home/
+│   │   ├── parts.nix        # flake.custom.alice + flake.custom.konoe + flake.custom.home-common
 │   │   ├── alice/            # Home Manager modules for user alice
 │   │   └── konoe/            # Home Manager modules for user konoe
 │   └── hosts/
+│       ├── parts.nix         # flake.custom.ekpyrosis + flake.custom.chrysopoeia + flake.custom.tanuki
 │       ├── ekpyrosis/        # hxrmonlka, yixanni
 │       ├── tanuki/           # seiryouden
 │       └── dev-shell.nix     # `nix develop` VM testing shell
 └── scripts/                  # Git hook install script
 ```
 
-`modules/parts.nix` declares the namespace each area writes into:
+Each area declares the namespace its modules write into in its own `parts.nix` (`modules/parts.nix` only declares the supported systems):
 
-| Namespace                      | Source                    | Description                                     |
-| :----------------------------- | :------------------------ | :---------------------------------------------- |
-| `flake.custom.ekpyrosis`       | `modules/hosts/ekpyrosis` | System-level config for Ekpyrosis               |
-| `flake.custom.tanuki`          | `modules/hosts/tanuki`    | System-level config for Tanuki                  |
-| `flake.custom.alice`           | `modules/home/alice`      | Home Manager modules for user alice             |
-| `flake.custom.konoe`           | `modules/home/konoe`      | Home Manager modules for user konoe             |
-| `flake.custom.commonModules`   | `modules/common`          | Shared NixOS config                             |
-| `flake.custom.home-common`     | `modules/common/home`     | Shared Home Manager config                      |
-| `flake.custom.hardwareModules` | `modules/hardware`        | Hardware and driver modules                     |
-| `flake.custom.system-modules`  | `modules/systems`         | Other systems that doesn't revolve around NixOS |
+| Namespace                      | Declared in                  | Source                      | Description                                     |
+| :----------------------------- | :--------------------------- | :-------------------------- | :---------------------------------------------- |
+| `flake.custom.ekpyrosis`       | `modules/hosts/parts.nix`    | `modules/hosts/ekpyrosis`   | System-level config for Ekpyrosis               |
+| `flake.custom.chrysopoeia`     | `modules/hosts/parts.nix`    | `modules/hosts/chrysopoeia` | System-level config for Chrysopoeia             |
+| `flake.custom.tanuki`          | `modules/hosts/parts.nix`    | `modules/hosts/tanuki`      | System-level config for Tanuki                  |
+| `flake.custom.alice`           | `modules/home/parts.nix`     | `modules/home/alice`        | Home Manager modules for user alice             |
+| `flake.custom.konoe`           | `modules/home/parts.nix`     | `modules/home/konoe`        | Home Manager modules for user konoe             |
+| `flake.custom.home-common`     | `modules/home/parts.nix`     | `modules/common/home`       | Shared Home Manager config                      |
+| `flake.custom.commonModules`   | `modules/common/parts.nix`   | `modules/common`            | Shared NixOS config                             |
+| `flake.custom.hardwareModules` | `modules/hardware/parts.nix` | `modules/hardware`          | Hardware and driver modules                     |
+| `flake.custom.system-modules`  | `modules/systems/parts.nix`  | `modules/systems`           | Other systems that doesn't revolve around NixOS |
+| `flake.custom.kobo`            | `modules/systems/parts.nix`  | `modules/systems/kobo`      | Dedicated modules in kobo                       |
 
 ## Getting Started
 
