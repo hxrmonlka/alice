@@ -74,7 +74,7 @@
                 name = "Google";
                 urls = [
                   {
-                    template = "https://duckduckgo.com/?q={searchTerms}";
+                    template = "https://www.google.com/search?q={searchTerms}";
                   }
                 ];
                 definedAliases = ["@g" "@google"];
