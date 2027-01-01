@@ -42,9 +42,33 @@ Each hosts are managed by collaborators who use Alice's dotfiles:
 
 Current look of each hosts in Alice:
 
-| Ekpyrosis                                                        | Tanuki                                                        |
-| :---------------------------------------------------------------- | :------------------------------------------------------------ |
-| <img src="previews/preview_1.png" width="1920" alt="Ekpyrosis"/> | <img src="previews/preview_2.png" width="1920" alt="Tanuki"/> |
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <a href="previews/preview_1.png">
+        <img src="previews/preview_1.png" width="100%" alt="Ekpyrosis screenshot"/>
+      </a>
+      <br/>
+      <sub><b>Ekpyrosis</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="previews/preview_2.png">
+        <img src="previews/preview_2.png" width="100%" alt="Tanuki screenshot"/>
+      </a>
+      <br/>
+      <sub><b>Tanuki</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2" width="100%">
+      <a href="previews/preview_3.png">
+        <img src="previews/preview_3.png" width="50%" alt="Kobo screenshot"/>
+      </a>
+      <br/>
+      <sub><b>Kobo</b></sub>
+    </td>
+  </tr>
+</table>
 
 Each hosts have their kind of aesthetics, hardware settings, etc. Depending on the set up, they are also used for specific fields. `ekpyrosis` is made entirely for daily-basis activities, `tanuki` is slightly more for the gaming side.
 
@@ -76,16 +100,16 @@ This is a basic example of what Alice currently contains, preferably focusing on
 
 `modules/parts.nix` declares the namespace each area writes into:
 
-| Namespace                      | Source                     | Description                                     |
-| :----------------------------- | :------------------------- | :---------------------------------------------- |
-| `flake.custom.ekpyrosis`      | `modules/hosts/ekpyrosis` | System-level config for Ekpyrosis              |
-| `flake.custom.tanuki`          | `modules/hosts/tanuki`     | System-level config for Tanuki                  |
-| `flake.custom.alice`           | `modules/home/alice`       | Home Manager modules for user alice             |
-| `flake.custom.konoe`           | `modules/home/konoe`       | Home Manager modules for user konoe             |
-| `flake.custom.commonModules`   | `modules/common`           | Shared NixOS config                             |
-| `flake.custom.home-common`     | `modules/common/home`      | Shared Home Manager config                      |
-| `flake.custom.hardwareModules` | `modules/hardware`         | Hardware and driver modules                     |
-| `flake.custom.system-modules`  | `modules/systems`          | Other systems that doesn't revolve around NixOS |
+| Namespace                      | Source                    | Description                                     |
+| :----------------------------- | :------------------------ | :---------------------------------------------- |
+| `flake.custom.ekpyrosis`       | `modules/hosts/ekpyrosis` | System-level config for Ekpyrosis               |
+| `flake.custom.tanuki`          | `modules/hosts/tanuki`    | System-level config for Tanuki                  |
+| `flake.custom.alice`           | `modules/home/alice`      | Home Manager modules for user alice             |
+| `flake.custom.konoe`           | `modules/home/konoe`      | Home Manager modules for user konoe             |
+| `flake.custom.commonModules`   | `modules/common`          | Shared NixOS config                             |
+| `flake.custom.home-common`     | `modules/common/home`     | Shared Home Manager config                      |
+| `flake.custom.hardwareModules` | `modules/hardware`        | Hardware and driver modules                     |
+| `flake.custom.system-modules`  | `modules/systems`         | Other systems that doesn't revolve around NixOS |
 
 ## Getting Started
 
@@ -97,8 +121,7 @@ Prerequisites:
 Clone the repo and rebuild your system:
 
 ```bash
-git clone --branch test-den https://github.com/hxrmonlka/alice.git
-cd alice
+git clone --branch test-den https://github.com/hxrmonlka/alice.git ~/alice-project/alice
 nh os switch
 ```
 
@@ -117,7 +140,7 @@ Use this command to switch to a home-manager configuration with `nix run` if it'
 nix run github:nix-community/home-manager -- switch --flake /path/to/alice#myuser@hostname
 ```
 
-You might want to also set `programs.home-manager.enable` to `true` on the way. 
+You might want to also set `programs.home-manager.enable` to `true` on the way.
 
 ### Void Linux (kobo / yami + Niri)
 
