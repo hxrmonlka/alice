@@ -3,7 +3,7 @@
   inputs,
   ...
 }: {
-  flake.custom.serpentine.packages = {
+  flake.custom.chrysopoeia.packages = {
     pkgs,
     lib,
     ...
@@ -56,13 +56,21 @@
       ani-cli
       proton-vpn
       hicolor-icon-theme
+      gdk-pixbuf
+      ffmpeg-headless
+      ffmpegthumbnailer
+      librsvg
+      webp-pixbuf-loader
+      libheif.bin
+      libheif.out
+      libavif
+      libjxl
       loupe
       showtime
       glibc
       sourcekit-lsp
       openssl
       kdePackages.ark
-      concord-tui
       mpv
       nitch
       kdePackages.qtdeclarative
@@ -70,6 +78,15 @@
       zenity
       jq
       gammastep
+      greetd
+      inputs.lumina.packages.${pkgs.stdenv.hostPlatform.system}.coderabbit-cli
+      nautilus
+      inputs.lumina.packages.${pkgs.stdenv.hostPlatform.system}.darling
+      inputs.lumina.packages.${pkgs.stdenv.hostPlatform.system}.sunbird-with-phoenix
+      inputs.lumina.packages.${pkgs.stdenv.hostPlatform.system}.discord-phoenix
+      file
+      sd
+      fd
     ];
     nixpkgs = {
       config = {

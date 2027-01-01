@@ -4,9 +4,85 @@
   ...
 }: {
   flake.custom.alice.browser = {pkgs, ...}: {
-    programs.chromium = {
-      enable = true;
-      package = inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    imports = [
+      inputs.zen-browser.homeModules.beta
+    ];
+    programs = {
+      chromium = {
+        enable = true;
+        package = inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      };
+      zen-browser = {
+        enable = true;
+        profiles.default = {
+          search = {
+            force = true;
+            default = "google";
+
+            engines = {
+              merriamwebster = {
+                name = "Merriam-Webster";
+                urls = [
+                  {
+                    template = "https://www.merriam-webster.com/dictionary/{searchTerms}";
+                  }
+                ];
+                definedAliases = ["@mw"];
+              };
+
+              wikipedia = {
+                name = "Wikipedia";
+                urls = [
+                  {
+                    template = "https://en.wikipedia.org/w/index.php?search={searchTerms}";
+                  }
+                ];
+                definedAliases = ["@wiki"];
+              };
+
+              mynixos = {
+                name = "My NixOS";
+                urls = [
+                  {
+                    template = "https://mynixos.com/search?q={searchTerms}";
+                  }
+                ];
+                definedAliases = ["@mn" "@mynixos"];
+              };
+
+              nix-packages = {
+                name = "Nix Packages";
+                urls = [
+                  {
+                    template = "https://search.nixos.org/packages?query={searchTerms}";
+                  }
+                ];
+                definedAliases = ["@np" "@nixpkgs"];
+              };
+
+              kagi = {
+                name = "Kagi";
+                urls = [
+                  {
+                    template = "https://kagi.com/search?q={searchTerms}";
+                  }
+                ];
+                definedAliases = ["@k" "@kagi"];
+              };
+
+              google = {
+                name = "Google";
+                urls = [
+                  {
+                    template = "https://www.google.com/search?q={searchTerms}";
+                  }
+                ];
+                definedAliases = ["@g" "@google"];
+              };
+            };
+          };
+        };
+      };
     };
   };
   flake.nixosModules.helium-theme = {...}: {
@@ -24,7 +100,6 @@
       "ghmbeldphafepmbegfdlkpapadhbakde"
       "jplgfhpmjnbigmhklmmbgecoobifkmpa"
       "hfjbmagddngcpeloejdejnfgbamkjaeg"
-      "nbokbjkabcmbfdlbddjidfmibcpneigj"
       "hfjbmagddngcpeloejdejnfgbamkjaeg"
     ];
   };

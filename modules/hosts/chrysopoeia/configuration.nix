@@ -3,26 +3,26 @@
   inputs,
   ...
 }: {
-  flake.custom.serpentine.hostConfig = {...}: {
-    services.accounts-daemon.enable = true;
+  flake.custom.chrysopoeia.hostConfig = {...}: {
     imports = [
       # Inputs section
       inputs.home-manager.nixosModules.home-manager
-      (inputs.lumina.lib.signatures.mkHostSignature "serpentine")
+      inputs.shoji.nixosModules.default
+      (inputs.lumina.lib.signatures.mkHostSignature "chrysopoeia")
 
-      # Self section (under ./modules/hosts/serpentine/)
-      self.custom.serpentine.networking
-      self.custom.serpentine.programs
-      self.custom.serpentine.userSystemConfig
-      self.custom.serpentine.packages
-      self.custom.serpentine.fonts
-      self.custom.serpentine.locales
-      self.custom.serpentine.inputMethod
-      self.custom.serpentine.environment
-      self.custom.serpentine.flatpaks
-      self.custom.serpentine.servicesOverride
-      self.custom.serpentine.bootOverride
-      self.custom.serpentine.gamingOverride
+      # Self section
+      self.custom.chrysopoeia.packages
+      self.custom.chrysopoeia.fonts
+      self.custom.chrysopoeia.userSystemConfig
+      self.custom.chrysopoeia.programs
+      self.custom.chrysopoeia.networking
+      self.custom.chrysopoeia.flatpaks
+      self.custom.chrysopoeia.inputMethod
+      self.custom.chrysopoeia.gamingOverride
+      self.custom.chrysopoeia.locales
+      self.custom.chrysopoeia.servicesOverride
+      self.custom.chrysopoeia.environment
+      self.custom.chrysopoeia.bootOverride
 
       # Subsection: Gaming modules (under ./modules/gaming)
       self.nixosModules.games
@@ -38,7 +38,6 @@
       self.custom.hardwareModules.otdSettings
 
       # Misc
-      self.nixosModules.dgreet
       self.nixosModules.mangoWC
       self.nixosModules.lumina-browser-settings
       self.nixosModules.helium-theme
@@ -51,7 +50,7 @@
       extraSpecialArgs = {inherit inputs self;};
       users.alice.imports = [
         # Inputs section
-        (inputs.lumina.lib.signatures.mkUserSignature "serpentine" "alice")
+        (inputs.lumina.lib.signatures.mkUserSignature "chrysopoeia" "alice")
         inputs.nvimdots.homeManagerModules.default
         inputs.spicetify-nix.homeManagerModules.default
         inputs.mangowc.hmModules.mango
@@ -83,12 +82,9 @@
         self.custom.alice.mangoConfig
         self.custom.alice.rust
         self.custom.alice.luminaCli
-        self.custom.alice.swayidle
-
-        # Common section
-        # self.custom.home-common.fastfetchConfig
+        self.custom.alice.shoji
       ];
     };
-    system.stateVersion = "26.05";
+    system.stateVersion = "26.11";
   };
 }

@@ -11,6 +11,24 @@
     programs.zed-editor = {
       enable = true;
       enableMcpIntegration = true;
+      userKeymaps = [
+        {
+          context = "Workspace";
+          bindings = {
+            "alt-d" = "workspace::ToggleBottomDock";
+            "alt-q" = "pane::CloseActiveItem";
+          };
+        }
+        {
+          context = "Editor && vim_mode == normal";
+          bindings = {
+            "ctrl-h" = ["workspace::ActivatePaneInDirection" "Left"];
+            "ctrl-l" = ["workspace::ActivatePaneInDirection" "Right"];
+            "ctrl-k" = ["workspace::ActivatePaneInDirection" "Up"];
+            "ctrl-j" = ["workspace::ActivatePaneInDirection" "Down"];
+          };
+        }
+      ];
       extensions = [
         "nix"
         "rust"
@@ -26,7 +44,7 @@
         "swift"
         "python"
       ];
-      extraPackages = [pkgs.nil pkgs.alejandra pkgs.statix pkgs.deadnix pkgs.nixd];
+      extraPackages = [pkgs.nil pkgs.alejandra pkgs.statix pkgs.deadnix pkgs.nixd pkgs.rustfmt];
       userSettings = {
         project_panel = {
           dock = "right";
@@ -69,6 +87,10 @@
                 arguments = ["--quiet" "--"];
               };
             };
+            format_on_save = "on";
+          };
+          Rust = {
+            formatter = "language_server";
             format_on_save = "on";
           };
         };

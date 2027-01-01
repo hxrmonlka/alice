@@ -17,10 +17,13 @@
     lumina = {
       url = "github:hxrmonlka/lumina/un/test";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.shoji.follows = "shoji";
     };
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+    # The original host requires authentication for anonymous fetches; use
+    # the official GitHub mirror at the same locked revision and narHash.
     quickshell = {
-      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
+      url = "git+https://github.com/quickshell-mirror/quickshell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
@@ -45,12 +48,15 @@
       url = "github:amaanq/helium-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    yami = {
+      url = "github:Trendorin/yami/v4.0.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-gaming.url = "github:fufexan/nix-gaming";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     nixcord.url = "github:FlameFlag/nixcord";
-    millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
     dms = {
       url = "github:AvengeMedia/DankMaterialShell/stable";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -58,6 +64,10 @@
     mangowc = {
       url = "github:mangowm/mango";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    shoji = {
+      url = "github:hxrmonlka/shoji/eup";
+      inputs.quickshell.follows = "quickshell";
     };
     # --------------------------------Resources------------------------------------------
     cursor-themes = {

@@ -5,7 +5,7 @@
 }: let
   system = "x86_64-linux";
 in {
-  flake.custom.system-modules.kobo = {pkgs, ...}: {
+  flake.custom.kobo.system = {...}: {
     imports = [
       inputs.zen-browser.homeModules.beta
       inputs.lumina.homeModules.lumina-cli
@@ -16,23 +16,7 @@ in {
       username = "yianyi";
       homeDirectory = "/home/yianyi";
       stateVersion = "26.05";
-      packages = with pkgs; [
-        nixd
-        alejandra
-        inputs.lumina.packages.${system}.sklauncher
-        inputs.lumina.packages.${system}.chatgpt
-      ];
     };
-
-    programs = {
-      lumina-cli.enable = true;
-      home-manager.enable = true;
-      zen-browser = {
-        enable = true;
-        setAsDefaultBrowser = true;
-      };
-    };
-
   };
 
   flake.homeConfigurations."yianyi@kobo" = inputs.home-manager.lib.homeManagerConfiguration {
@@ -45,10 +29,11 @@ in {
       hostName = "kobo";
     };
     modules = [
-      self.custom.system-modules.kobo
-      self.custom.system-modules.kobo-bash
-      self.custom.system-modules.kobo-waybar
-      self.custom.system-modules.kobo-sway
+      self.custom.kobo.home-pkgs
+      self.custom.kobo.programs
+      self.custom.kobo.system
+      self.custom.kobo.bash
+      self.custom.kobo.yami
       self.custom.home-common.fastfetchConfig
       self.custom.home-common.fonts
       self.custom.system-modules.generic-linux

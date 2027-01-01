@@ -27,6 +27,7 @@
           ["input-remapper-control" "--command" "autoload"]
           ["dms" "run"]
           ["com.danklinux.dankcalendar" "daemon"]
+          ["otd-daemon"]
         ];
 
         xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
@@ -137,7 +138,16 @@
         ];
 
         binds = {
-          "Mod+Return".spawn-sh = lib.getExe pkgs.ghostty;
+          "Mod+Return".spawn = [
+            (lib.getExe pkgs.kitty)
+            "--override"
+            "shell=${lib.getExe pkgs.fish}"
+          ];
+          "Mod+Shift+Return".spawn = [
+            (lib.getExe pkgs.kitty)
+            "--override"
+            "shell=${lib.getExe pkgs.nushell}"
+          ];
           "Mod+Q".close-window = {};
           "Mod+F".maximize-column = {};
           "Mod+G".fullscreen-window = {};
@@ -221,18 +231,14 @@
           "Mod+S".spawn = [
             "dms"
             "ipc"
-            "launcher"
+            "spotlight-bar"
             "toggle"
           ];
-          "Mod+N".spawn = ["dms" "ipc" "dash" "toggle" "media"];
+          "Mod+N".spawn = ["dms" "ipc" "call" "notifications" "toggle"];
           "Mod+Semicolon".spawn = ["dms" "ipc" "call" "emojiPicker" "toggle"]; # Available if you have Emoji Picker by Loc Huynh installed
           "Mod+D".spawn = ["discord"];
           "Mod+W".spawn = ["helium"];
-          "Mod+Alt+W".spawn = [
-            "flatpak"
-            "run"
-            "app.zen_browser.zen"
-          ];
+          "Mod+Alt+W".spawn-sh = ["zen-beta"];
           "Mod+Alt+L".spawn = [
             "dms"
             "ipc"

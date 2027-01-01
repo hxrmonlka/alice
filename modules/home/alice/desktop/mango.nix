@@ -12,6 +12,7 @@ in {
   flake.nixosModules.mangoWC = {
     pkgs,
     lib,
+    config,
     ...
   }: {
     imports = [
@@ -29,6 +30,7 @@ in {
   flake.custom.alice.mangoConfig = {
     lib,
     pkgs,
+    config,
     ...
   }: {
     wayland.windowManager.mango = {
@@ -40,9 +42,9 @@ in {
       autostart_sh = ''
         fcitx5 -r -d
         # dms run &
-        qs -d
+        shoji run -d
         input-remapper-control --command autoload
-        com.danklinux.dankcalendar daemon &
+        otd-daemon &
       '';
       settings = {
         # Window decoration
@@ -97,7 +99,6 @@ in {
         smart_gaps = 0;
 
         # Overview
-        enable_hotarea = 0;
         overview_gap_inner = 5;
         overview_gap_outer = 30;
 
@@ -135,6 +136,7 @@ in {
 
         # Mouse
         mouse_natural_scrolling = 0;
+        mouse_accel_speed = -0.7;
 
         # Appearance
         gap_inner_horizontal = 8;
@@ -166,12 +168,16 @@ in {
           "id:9,layout_name:scroller"
         ];
 
+        # Circle layout
+        circle_layout = "dwindle,scroller";
+
         bind = [
-          "SUPER,r,reload_config"
+          "SUPER+SHIFT,r,reload_config"
           "SUPER,o,toggleoverview"
 
           # Core window management
-          "SUPER,Return,spawn,${lib.getExe pkgs.kitty}"
+          "SUPER,Return,spawn,${lib.getExe pkgs.kitty} --override shell=${lib.getExe pkgs.fish}"
+          "SUPER+SHIFT,Return,spawn,${lib.getExe pkgs.kitty} --override shell=${lib.getExe pkgs.nushell}"
           "SUPER,q,killclient"
           "SUPER,f,togglemaximizescreen"
           "SUPER,g,togglefullscreen"
@@ -239,31 +245,33 @@ in {
           "SUPER+SHIFT,9,tag,9,0"
 
           # Screenshots
-          "SUPER,t,spawn,qs ipc call screenshot region"
-          "SUPER+SHIFT,t,spawn,qs ipc call screenshot fullscreen"
-          "SUPER+CTRL,t,spawn,qs ipc call screenshot window"
+          "SUPER,t,spawn,shoji screenshot region"
+          "SUPER+SHIFT,t,spawn,shoji screenshot fullscreen"
+          "SUPER+CTRL,t,spawn,shoji screenshot window"
 
           # Volume
-          "NONE,XF86AudioRaiseVolume,spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+"
-          "NONE,XF86AudioLowerVolume,spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"
+          "NONE,XF86AudioRaiseVolume,spawn,shoji osd volume 5"
+          "NONE,XF86AudioLowerVolume,spawn,shoji osd volume -5"
           "NONE,XF86AudioMute,spawn,wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
           "NONE,XF86AudioMicMute,spawn,wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
 
           # Brightness
-          "NONE,XF86MonBrightnessUp,spawn,${lib.getExe pkgs.brightnessctl} s 5%+"
-          "NONE,XF86MonBrightnessDown,spawn,${lib.getExe pkgs.brightnessctl} s 5%-"
+          "NONE,XF86MonBrightnessUp,spawn,shoji osd brightness 5"
+          "NONE,XF86MonBrightnessDown,spawn,shoji osd brightness -5"
 
           # Shoji
-          "SUPER,s,spawn,qs ipc call spotlight toggle"
-          "Super+SHIFT,m,spawn,qs ipc call media toggle"
-          "SUPER,v,spawn,qs ipc call clipboard toggle"
-          "SUPER+ALT,l,spawn,qs ipc call lock activate"
-          "CTRL+ALT,Delete,spawn,qs ipc call power toggle"
-          "SUPER+SHIFT,i,spawn,qs ipc call control toggle"
-          "SUPER+SHIFT,w,spawn,qs ipc call wallpaper toggle"
-          "SUPER,b,spawn,qs ipc call monitor toggle"
-          "SUPER,m,spawn,qs ipc call mic toggle"
-          "SUPER+SHIFT,c,spawn,qs ipc call colorpicker copy"
+          "SUPER,s,spawn,shoji spotlight toggle"
+          "Super+SHIFT,m,spawn,shoji media toggle"
+          "SUPER,v,spawn,shoji clipboard toggle"
+          "SUPER+ALT,l,spawn,shoji lock activate"
+          "CTRL+ALT,Delete,spawn,shoji power toggle"
+          "SUPER+SHIFT,i,spawn,shoji control toggle"
+          "SUPER,i,spawn,shoji island glance"
+          "SUPER+SHIFT,w,spawn,shoji wallpaper toggle"
+          "SUPER,b,spawn,shoji monitor toggle"
+          "SUPER,m,spawn,shoji mic toggle"
+          "SUPER+SHIFT,c,spawn,shoji colorpicker copy"
+          "SUPER,r,spawn_shell,shoji kill; shoji run -d"
 
           # Dank
           #          "SUPER,s,spawn,dms ipc spotlight-bar toggle"
@@ -281,28 +289,22 @@ in {
           #          "SUPER,m,spawn,dms ipc mic mute"
 
           # Apps
-          "SUPER,w,spawn,helium"
-          "SUPER+ALT,v,spawn,virt-manager &"
+          "SUPER,w,spawn,zen-beta"
+          "SUPER+ALT,v,spawn,virt-manager"
           "SUPER,c,spawn,zeditor"
-          "SUPER+ALT,w,spawn,flatpak run app.zen_browser.zen"
-          "SUPER,d,spawn,discord"
-          "SUPER,e,spawn,${lib.getExe pkgs.thunar}"
+          "SUPER+ALT,w,spawn,helium"
+          "SUPER,d,spawn,sunbird"
+          "SUPER,e,spawn,${lib.getExe pkgs.nautilus}"
         ];
 
         mousebind = [
           "SUPER,btn_left,moveresize,curmove"
-          "NONE,btn_middle,togglemaximizescreen,0"
           "SUPER,btn_right,moveresize,curresize"
         ];
 
         axisbind = [
           "SUPER,UP,viewtoleft_have_client"
           "SUPER,DOWN,viewtoright_have_client"
-        ];
-
-        layer_rule = [
-          "animation_type_open:zoom,layer_name:noctalia"
-          "animation_type_close:zoom,layer_name:noctalia"
         ];
       };
     };

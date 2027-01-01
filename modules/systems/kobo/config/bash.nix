@@ -1,11 +1,10 @@
 {...}: {
-  flake.custom.system-modules.kobo-bash = {...}: {
+  flake.custom.kobo.bash = {...}: {
     programs.bash = {
       enable = true;
       bashrcExtra = ''
         export PATH=$HOME/.local/bin:$PATH
         export PS1="[\u@\h \W]\$ "
-        export ZED_ALLOW_EMULATED_GPU=1
       '';
       shellAliases = {
         ".." = "cd ..";

@@ -1,0 +1,99 @@
+{
+  self,
+  inputs,
+  ...
+}: {
+  flake.custom.ekpyrosis.hostConfig = {...}: {
+    shoji.greeter.enable = true;
+    specialisation.dux-greeter.configuration = {lib, ...}: {
+      imports = [self.nixosModules.dgreet];
+      shoji.greeter.enable = lib.mkForce false;
+    };
+    imports = [
+      # Inputs section
+      inputs.home-manager.nixosModules.home-manager
+      (inputs.lumina.lib.signatures.mkHostSignature "ekpyrosis")
+
+      # Self section (under ./modules/hosts/ekpyrosis/)
+      self.custom.ekpyrosis.networking
+      self.custom.ekpyrosis.programs
+      self.custom.ekpyrosis.userSystemConfig
+      self.custom.ekpyrosis.packages
+      self.custom.ekpyrosis.fonts
+      self.custom.ekpyrosis.locales
+      self.custom.ekpyrosis.inputMethod
+      self.custom.ekpyrosis.environment
+      self.custom.ekpyrosis.flatpaks
+      self.custom.ekpyrosis.servicesOverride
+      self.custom.ekpyrosis.bootOverride
+      self.custom.ekpyrosis.gamingOverride
+
+      # Subsection: Gaming modules (under ./modules/gaming)
+      self.nixosModules.games
+
+      # Subsection: Common (under ./modules/common)
+      self.custom.commonModules.fonts
+      self.custom.commonModules.inputRemapperPolkit
+      self.custom.commonModules.virtualisation
+
+      # Subsection: Hardware Settings (under ./modules/hardware)
+      self.custom.hardwareModules.intelSettings
+      self.custom.hardwareModules.noctHardware
+      self.custom.hardwareModules.otdSettings
+
+      # Misc
+      inputs.shoji.nixosModules.default
+      self.nixosModules.mangoWC
+      self.nixosModules.lumina-browser-settings
+      self.nixosModules.helium-theme
+      self.nixosModules.zsh-sys-level
+    ];
+
+    home-manager = {
+      useGlobalPkgs = true;
+      useUserPackages = true;
+      extraSpecialArgs = {inherit inputs self;};
+      users.alice.imports = [
+        # Inputs section
+        (inputs.lumina.lib.signatures.mkUserSignature "ekpyrosis" "alice")
+        inputs.nvimdots.homeManagerModules.default
+        inputs.spicetify-nix.homeManagerModules.default
+        inputs.mangowc.hmModules.mango
+        inputs.nixcord.homeModules.nixcord
+        inputs.dms.homeModules.dank-material-shell
+
+        # Self section
+        self.custom.alice.core
+        self.custom.alice.xsettingsd
+        self.custom.alice.cursorSettings
+        self.custom.alice.cursorThemes
+        self.custom.alice.packages
+        self.custom.alice.neovim
+        self.custom.alice.niri
+        self.custom.alice.gitTools
+        self.custom.alice.terminals
+        self.custom.alice.starship
+        self.custom.alice.matugen
+        self.custom.alice.browser
+        self.custom.alice.spotify
+        self.custom.alice.btop
+        self.custom.alice.shells
+        self.custom.alice.nixcord
+        self.custom.alice.zed
+        self.custom.alice.yazi
+        self.custom.alice.zathura
+        self.custom.alice.dms
+        self.custom.alice.gtk
+        self.custom.alice.mangoConfig
+        self.custom.alice.rust
+        self.custom.alice.luminaCli
+        self.custom.alice.shoji
+        # self.custom.alice.swayidle
+
+        # Common section
+        # self.custom.home-common.fastfetchConfig
+      ];
+    };
+    system.stateVersion = "26.05";
+  };
+}

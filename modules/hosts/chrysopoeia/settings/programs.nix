@@ -3,7 +3,7 @@
   inputs,
   ...
 }: {
-  flake.custom.serpentine.programs = {
+  flake.custom.chrysopoeia.programs = {
     pkgs,
     lib,
     ...
@@ -46,7 +46,7 @@
       };
       nh = {
         enable = true;
-        flake = "/home/alice/alice";
+        flake = "/home/alice/alice-project/alice";
         clean = {
           enable = true;
           dates = "monthly";
