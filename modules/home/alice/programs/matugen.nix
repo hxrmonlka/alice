@@ -1,4 +1,4 @@
-{...}: {
+{inputs, ...}: {
   flake.custom.alice.matugen = {config, ...}: let
     obsidianVault = "${config.home.homeDirectory}/Documents";
   in {
@@ -8,6 +8,7 @@
     xdg.configFile."nushell/autoload/.keep".text = "";
     xdg.configFile."matugen/templates/fish.fish".source = ./misc/fish-matugen.fish;
     xdg.configFile."fish/conf.d/.keep".text = "";
+    xdg.configFile."matugen/templates/obsidian-material3.css".source = inputs.lumina + "/cli/resources/obsidian-material3.css";
 
     xdg.configFile."matugen/config.toml".text = ''
       [config]
