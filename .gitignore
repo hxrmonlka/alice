@@ -1,4 +1,4 @@
 .tmp/
 .obsidian/
 *.qcow2
-result*
+/result*
