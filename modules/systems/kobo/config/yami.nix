@@ -108,7 +108,7 @@
 
     options.kobo.wallpaper = lib.mkOption {
       type = lib.types.str;
-      default = "${home}/Pictures/Wallpapers/mana.png";
+      default = "${home}/Pictures/Wallpapers/mana.jpg";
     };
 
     config = {
