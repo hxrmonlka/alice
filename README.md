@@ -49,7 +49,7 @@ Current look of each hosts in Alice:
         <img src="previews/preview_1.png" width="100%" alt="Ekpyrosis screenshot"/>
       </a>
       <br/>
-      <sub><b>Ekpyrosis</b></sub>
+      <sub><b>Ekpyrosis/Chrysopoeia</b></sub>
     </td>
     <td align="center" width="50%">
       <a href="previews/preview_2.png">
@@ -70,7 +70,7 @@ Current look of each hosts in Alice:
   </tr>
 </table>
 
-Each hosts have their kind of aesthetics, hardware settings, etc. Depending on the set up, they are also used for specific fields. `ekpyrosis` is made entirely for daily-basis activities, `tanuki` is slightly more for the gaming side.
+Each hosts have their kind of aesthetics, hardware settings, etc. Depending on the set up, they are also used for specific fields. `ekpyrosis`/`chrysopoeia` is made entirely for daily-basis activities, `tanuki` is slightly more for the gaming side.
 
 ## Structure
 
