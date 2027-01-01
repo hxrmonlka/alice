@@ -34,10 +34,9 @@
       input_path = '${config.xdg.configHome}/matugen/templates/obsidian-material3.css'
       output_path = '${obsidianVault}/.obsidian/snippets/obsidian-material3.css'
 
-      # More vaults: one entry per vault (same input_path, its own output_path).
-      # [templates.Obsidian-second]
-      # input_path = '${config.xdg.configHome}/matugen/templates/obsidian-material3.css'
-      # output_path = '/second/vault/.obsidian/snippets/obsidian-material3.css'
+       [templates.Obsidian-second]
+       input_path = '${config.xdg.configHome}/matugen/templates/obsidian-material3.css'
+       output_path = '${config.home.homeDirectory}/.alice/.obsidian/snippets/obsidian-material3.css'
     '';
 
     home.file.".steam/steam/millennium/themes/Material-Theme/js/main/colors/matugen.js" = {
