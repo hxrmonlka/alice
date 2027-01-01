@@ -67,6 +67,23 @@
       exec /usr/local/lib/yami/greet-session
     '';
 
+    greetdRun = pkgs.writeText "kobo-greetd-run" ''
+      #!/bin/sh
+      exec 2>&1
+      # elogind's runit service waits for dbus and mounts /run/user and
+      # /run/systemd before elogind starts. If greetd opens the first PAM
+      # session first, D-Bus activation starts an unsupervised elogind and the
+      # runit wrapper later overmounts /run/user, making /run/user/979 vanish
+      # while the greeter validates its config and forcing a text login.
+      while ! /usr/bin/sv status dbus 2>/dev/null | /usr/bin/grep -q '^run:' ||
+            ! /usr/bin/sv status elogind 2>/dev/null | /usr/bin/grep -q '^run:' ||
+            [ ! -S /run/dbus/system_bus_socket ] ||
+            [ ! -s /run/systemd/seats/seat0 ]; do
+        sleep 1
+      done
+      exec /usr/bin/greetd
+    '';
+
     desktopEntry = pkgs.writeText "niri.desktop" ''
       [Desktop Entry]
       Name=Niri
@@ -128,6 +145,12 @@
         fi
       '';
 
+      home.activation.koboGreetdRun = lib.hm.dag.entryAfter ["writeBoundary"] ''
+        if ! ${pkgs.diffutils}/bin/cmp -s ${greetdRun} /etc/sv/greetd/run; then
+          echo "kobo: /etc/sv/greetd/run differs from the repository service; run: sudo kobo-yami-setup greeter" >&2
+        fi
+      '';
+
       home.file.".local/bin/kobo-yami-setup" = {
         executable = true;
         text = ''
@@ -171,6 +194,7 @@
               ${inputs.yami.inputs.yami-greet}/install-system.sh --system "$SUDO_USER" --bin ${config.programs.yami.package}/bin/yami-greet
               install -Dm755 ${greeterSession} /usr/local/lib/yami/kobo-greet-session
               sed -i 's|^command = .*|command = "/usr/local/lib/yami/kobo-greet-session"|' /etc/greetd/config.toml
+              install -Dm755 ${greetdRun} /etc/sv/greetd/run
               ln -sfn ${niri} /nix/var/nix/gcroots/kobo-niri
               ;;
             nix)
