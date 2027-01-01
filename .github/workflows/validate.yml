@@ -167,14 +167,16 @@ jobs:
       - name: Build Statix from the pinned nixpkgs
         run: |
           set -euo pipefail
-          rev="$(jq -r '.nodes.nixpkgs.locked.rev // empty' flake.lock)"
-          owner="$(jq -r '.nodes.nixpkgs.locked.owner // empty' flake.lock)"
-          repo="$(jq -r '.nodes.nixpkgs.locked.repo // empty' flake.lock)"
-          if [[ -z "${rev}" || -z "${owner}" || -z "${repo}" ]]; then
-            echo "::error::Could not read the pinned nixpkgs revision from flake.lock"
+          root_nixpkgs="$(jq -c '.nodes[.root].inputs.nixpkgs' flake.lock)"
+          echo "==> Root input 'nixpkgs' resolves to: ${root_nixpkgs}"
+          owner="$(jq -r '.nodes[.root].inputs.nixpkgs as $input | (if ($input | type) == "string" then .nodes[$input] else $input end).locked.owner // empty' flake.lock)"
+          repo="$(jq -r '.nodes[.root].inputs.nixpkgs as $input | (if ($input | type) == "string" then .nodes[$input] else $input end).locked.repo // empty' flake.lock)"
+          rev="$(jq -r '.nodes[.root].inputs.nixpkgs as $input | (if ($input | type) == "string" then .nodes[$input] else $input end).locked.rev // empty' flake.lock)"
+          if [[ -z "${owner}" || -z "${repo}" || -z "${rev}" ]]; then
+            echo "::error::Could not resolve the root 'nixpkgs' input's locked owner/repo/rev in flake.lock (root input: ${root_nixpkgs})"
             exit 1
           fi
-          echo "==> Building statix from github:${owner}/${repo}/${rev} (pinned in flake.lock)"
+          echo "==> Building statix from github:${owner}/${repo}/${rev} (root input 'nixpkgs' pinned in flake.lock)"
           nix build "github:${owner}/${repo}/${rev}#statix"
 
       - name: Run statix check
@@ -213,14 +215,16 @@ jobs:
       - name: Build Deadnix from the pinned nixpkgs
         run: |
           set -euo pipefail
-          rev="$(jq -r '.nodes.nixpkgs.locked.rev // empty' flake.lock)"
-          owner="$(jq -r '.nodes.nixpkgs.locked.owner // empty' flake.lock)"
-          repo="$(jq -r '.nodes.nixpkgs.locked.repo // empty' flake.lock)"
-          if [[ -z "${rev}" || -z "${owner}" || -z "${repo}" ]]; then
-            echo "::error::Could not read the pinned nixpkgs revision from flake.lock"
+          root_nixpkgs="$(jq -c '.nodes[.root].inputs.nixpkgs' flake.lock)"
+          echo "==> Root input 'nixpkgs' resolves to: ${root_nixpkgs}"
+          owner="$(jq -r '.nodes[.root].inputs.nixpkgs as $input | (if ($input | type) == "string" then .nodes[$input] else $input end).locked.owner // empty' flake.lock)"
+          repo="$(jq -r '.nodes[.root].inputs.nixpkgs as $input | (if ($input | type) == "string" then .nodes[$input] else $input end).locked.repo // empty' flake.lock)"
+          rev="$(jq -r '.nodes[.root].inputs.nixpkgs as $input | (if ($input | type) == "string" then .nodes[$input] else $input end).locked.rev // empty' flake.lock)"
+          if [[ -z "${owner}" || -z "${repo}" || -z "${rev}" ]]; then
+            echo "::error::Could not resolve the root 'nixpkgs' input's locked owner/repo/rev in flake.lock (root input: ${root_nixpkgs})"
             exit 1
           fi
-          echo "==> Building deadnix from github:${owner}/${repo}/${rev} (pinned in flake.lock)"
+          echo "==> Building deadnix from github:${owner}/${repo}/${rev} (root input 'nixpkgs' pinned in flake.lock)"
           nix build "github:${owner}/${repo}/${rev}#deadnix"
           echo "==> Tool: $(./result/bin/deadnix --version)"
 
