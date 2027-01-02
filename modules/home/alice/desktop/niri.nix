@@ -138,7 +138,16 @@
         ];
 
         binds = {
-          "Mod+Return".spawn-sh = lib.getExe pkgs.ghostty;
+          "Mod+Return".spawn = [
+            (lib.getExe pkgs.kitty)
+            "--override"
+            "shell=${lib.getExe pkgs.fish}"
+          ];
+          "Mod+Shift+Return".spawn = [
+            (lib.getExe pkgs.kitty)
+            "--override"
+            "shell=${lib.getExe pkgs.nushell}"
+          ];
           "Mod+Q".close-window = {};
           "Mod+F".maximize-column = {};
           "Mod+G".fullscreen-window = {};

@@ -31,5 +31,31 @@
         include shoji-theme.conf
       '';
     };
+
+    xdg.desktopEntries = {
+      kitty = {
+        name = "kitty";
+        exec = lib.getExe pkgs.kitty;
+        noDisplay = true;
+      };
+      kitty-fish = {
+        name = "Kitty (Fish)";
+        genericName = "Terminal emulator";
+        comment = "Fast, feature-rich, GPU based terminal";
+        exec = "${lib.getExe pkgs.kitty} --override shell=${lib.getExe pkgs.fish}";
+        icon = "kitty";
+        terminal = false;
+        categories = ["System" "TerminalEmulator"];
+      };
+      kitty-nushell = {
+        name = "Kitty (Nushell)";
+        genericName = "Terminal emulator";
+        comment = "Fast, feature-rich, GPU based terminal";
+        exec = "${lib.getExe pkgs.kitty} --override shell=${lib.getExe pkgs.nushell}";
+        icon = "kitty";
+        terminal = false;
+        categories = ["System" "TerminalEmulator"];
+      };
+    };
   };
 }

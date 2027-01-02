@@ -8,7 +8,9 @@
       lazygit
       nixd
       alejandra
-      inputs.lumina.packages.${system}.chatgpt
+      (inputs.lumina.packages.${system}.chatgpt.overrideAttrs (old: {
+        buildInputs = old.buildInputs ++ [tpm2-tss];
+      }))
     ];
   };
 }

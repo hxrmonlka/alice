@@ -33,8 +33,8 @@ in {
       self.custom.kobo.programs
       self.custom.kobo.system
       self.custom.kobo.bash
-      self.custom.kobo.waybar
-      self.custom.kobo.sway
+      self.custom.kobo.yami
+      self.custom.kobo.kitty
       self.custom.home-common.fastfetchConfig
       self.custom.home-common.fonts
       self.custom.system-modules.generic-linux

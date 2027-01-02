@@ -7,8 +7,10 @@
     programs.nixcord = {
       enable = true;
 
-      discord.vencord.enable = false;
-      discord.equicord.enable = true;
+      discord.electron = {
+        enable = true;
+        clientMod = "equicord";
+      };
 
       config = {
         frameless = true;

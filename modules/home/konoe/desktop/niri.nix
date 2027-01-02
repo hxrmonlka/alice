@@ -41,7 +41,7 @@
           };
 
           touchpad = {
-            off = _: {};
+            #            off = _: {};
             tap = _: {};
             natural-scroll = _: {};
             dwt = _: {};
@@ -95,19 +95,15 @@
               epsilon = 0.0001;
             };
           };
-          window-open.spring = _: {
-            props = {
-              damping-ratio = 0.85;
-              stiffness = 600;
-              epsilon = 0.0001;
-            };
+          window-open = {
+            duration-ms = 500;
+            curve = "ease-out-cubic";
+            custom-shader = builtins.readFile ./niri/shaders/window-open.glsl;
           };
-          window-close.spring = _: {
-            props = {
-              damping-ratio = 0.85;
-              stiffness = 600;
-              epsilon = 0.0001;
-            };
+          window-close = {
+            duration-ms = 500;
+            curve = "ease-out-cubic";
+            custom-shader = builtins.readFile ./niri/shaders/window-close.glsl;
           };
           horizontal-view-movement.spring = _: {
             props = {

@@ -42,11 +42,35 @@ Each hosts are managed by collaborators who use Alice's dotfiles:
 
 Current look of each hosts in Alice:
 
-| Ekpyrosis                                                        | Tanuki                                                        |
-| :---------------------------------------------------------------- | :------------------------------------------------------------ |
-| <img src="previews/preview_1.png" width="1920" alt="Ekpyrosis"/> | <img src="previews/preview_2.png" width="1920" alt="Tanuki"/> |
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <a href="previews/preview_1.png">
+        <img src="previews/preview_1.png" width="100%" alt="Ekpyrosis screenshot"/>
+      </a>
+      <br/>
+      <sub><b>Ekpyrosis/Chrysopoeia</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="previews/preview_2.png">
+        <img src="previews/preview_2.png" width="100%" alt="Tanuki screenshot"/>
+      </a>
+      <br/>
+      <sub><b>Tanuki</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2" width="100%">
+      <a href="previews/preview_3.png">
+        <img src="previews/preview_3.png" width="50%" alt="Kobo screenshot"/>
+      </a>
+      <br/>
+      <sub><b>Kobo</b></sub>
+    </td>
+  </tr>
+</table>
 
-Each hosts have their kind of aesthetics, hardware settings, etc. Depending on the set up, they are also used for specific fields. `ekpyrosis` is made entirely for daily-basis activities, `tanuki` is slightly more for the gaming side.
+Each hosts have their kind of aesthetics, hardware settings, etc. Depending on the set up, they are also used for specific fields. `ekpyrosis`/`chrysopoeia` is made entirely for daily-basis activities, `tanuki` is slightly more for the gaming side.
 
 ## Structure
 
@@ -57,35 +81,42 @@ This is a basic example of what Alice currently contains, preferably focusing on
 ├── flake.nix              # mkFlake + import-tree ./modules
 ├── flake.lock
 ├── modules/
-│   ├── systems           # Nix declarations for other systems
-│   ├── parts.nix          # flake.custom.* namespace declarations
+│   ├── systems/           # Nix declarations for other systems
+│   │   └── parts.nix        # flake.custom.system-modules + flake.custom.kobo
+│   ├── parts.nix          # Supported systems declaration
 │   ├── common/             # Shared NixOS config (boot, fonts, services, nix settings)
+│   │   ├── parts.nix        # flake.custom.commonModules
 │   │   └── home/            # Shared Home Manager config
 │   ├── cursor-themes.nix
 │   ├── gaming/              # Gaming packages and settings
 │   ├── hardware/            # Hardware, driver, and hardware-profile modules
+│   │   └── parts.nix        # flake.custom.hardwareModules
 │   ├── home/
+│   │   ├── parts.nix        # flake.custom.alice + flake.custom.konoe + flake.custom.home-common
 │   │   ├── alice/            # Home Manager modules for user alice
 │   │   └── konoe/            # Home Manager modules for user konoe
 │   └── hosts/
+│       ├── parts.nix         # flake.custom.ekpyrosis + flake.custom.chrysopoeia + flake.custom.tanuki
 │       ├── ekpyrosis/        # hxrmonlka, yixanni
 │       ├── tanuki/           # seiryouden
 │       └── dev-shell.nix     # `nix develop` VM testing shell
 └── scripts/                  # Git hook install script
 ```
 
-`modules/parts.nix` declares the namespace each area writes into:
+Each area declares the namespace its modules write into in its own `parts.nix` (`modules/parts.nix` only declares the supported systems):
 
-| Namespace                      | Source                     | Description                                     |
-| :----------------------------- | :------------------------- | :---------------------------------------------- |
-| `flake.custom.ekpyrosis`      | `modules/hosts/ekpyrosis` | System-level config for Ekpyrosis              |
-| `flake.custom.tanuki`          | `modules/hosts/tanuki`     | System-level config for Tanuki                  |
-| `flake.custom.alice`           | `modules/home/alice`       | Home Manager modules for user alice             |
-| `flake.custom.konoe`           | `modules/home/konoe`       | Home Manager modules for user konoe             |
-| `flake.custom.commonModules`   | `modules/common`           | Shared NixOS config                             |
-| `flake.custom.home-common`     | `modules/common/home`      | Shared Home Manager config                      |
-| `flake.custom.hardwareModules` | `modules/hardware`         | Hardware and driver modules                     |
-| `flake.custom.system-modules`  | `modules/systems`          | Other systems that doesn't revolve around NixOS |
+| Namespace                      | Declared in                  | Source                      | Description                                     |
+| :----------------------------- | :--------------------------- | :-------------------------- | :---------------------------------------------- |
+| `flake.custom.ekpyrosis`       | `modules/hosts/parts.nix`    | `modules/hosts/ekpyrosis`   | System-level config for Ekpyrosis               |
+| `flake.custom.chrysopoeia`     | `modules/hosts/parts.nix`    | `modules/hosts/chrysopoeia` | System-level config for Chrysopoeia             |
+| `flake.custom.tanuki`          | `modules/hosts/parts.nix`    | `modules/hosts/tanuki`      | System-level config for Tanuki                  |
+| `flake.custom.alice`           | `modules/home/parts.nix`     | `modules/home/alice`        | Home Manager modules for user alice             |
+| `flake.custom.konoe`           | `modules/home/parts.nix`     | `modules/home/konoe`        | Home Manager modules for user konoe             |
+| `flake.custom.home-common`     | `modules/home/parts.nix`     | `modules/common/home`       | Shared Home Manager config                      |
+| `flake.custom.commonModules`   | `modules/common/parts.nix`   | `modules/common`            | Shared NixOS config                             |
+| `flake.custom.hardwareModules` | `modules/hardware/parts.nix` | `modules/hardware`          | Hardware and driver modules                     |
+| `flake.custom.system-modules`  | `modules/systems/parts.nix`  | `modules/systems`           | Other systems that doesn't revolve around NixOS |
+| `flake.custom.kobo`            | `modules/systems/parts.nix`  | `modules/systems/kobo`      | Dedicated modules in kobo                       |
 
 ## Getting Started
 
@@ -97,8 +128,8 @@ Prerequisites:
 Clone the repo and rebuild your system:
 
 ```bash
-git clone --branch test-den https://github.com/hxrmonlka/alice.git
-cd alice
+git clone --branch test-den https://github.com/hxrmonlka/alice.git ~/alice-project/alice
+cd ~/alice-project/alice
 nh os switch
 ```
 
@@ -117,7 +148,21 @@ Use this command to switch to a home-manager configuration with `nix run` if it'
 nix run github:nix-community/home-manager -- switch --flake /path/to/alice#myuser@hostname
 ```
 
-You might want to also set `programs.home-manager.enable` to `true` on the way. 
+You might want to also set `programs.home-manager.enable` to `true` on the way.
+
+### Void Linux (kobo / yami + Niri)
+
+On a fresh Void Linux install, log in as `yianyi` (a `wheel` user with sudo) and run:
+
+```bash
+git clone --branch test-den https://github.com/hxrmonlka/alice.git
+cd alice
+./scripts/setup-void.sh
+sudo reboot
+```
+
+The script can also be run without a checkout (`curl -fsSL https://raw.githubusercontent.com/hxrmonlka/alice/test-den/scripts/setup-void.sh | bash`); it will clone the repo to `~/alice`. It installs the Void bootstrap packages, enables `dbus`, `elogind`, and `nix-daemon`, installs the kobo Nix config, applies `yianyi@kobo` with Home Manager, runs `kobo-yami-setup` for the desktop/greeter, and sets up the boot-time `/run/opengl-driver` link. The yami login screen starts on the next boot.
+
 ## License
 
 Alice is licensed under the [BSD 3-Clause License](LICENSE).

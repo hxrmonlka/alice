@@ -99,7 +99,6 @@ in {
         smart_gaps = 0;
 
         # Overview
-        enable_hotarea = 0;
         overview_gap_inner = 5;
         overview_gap_outer = 30;
 
@@ -170,14 +169,15 @@ in {
         ];
 
         # Circle layout
-        circle_layout = "tile,scroller";
+        circle_layout = "dwindle,scroller";
 
         bind = [
           "SUPER+SHIFT,r,reload_config"
           "SUPER,o,toggleoverview"
 
           # Core window management
-          "SUPER,Return,spawn,${lib.getExe pkgs.kitty}"
+          "SUPER,Return,spawn,${lib.getExe pkgs.kitty} --override shell=${lib.getExe pkgs.fish}"
+          "SUPER+SHIFT,Return,spawn,${lib.getExe pkgs.kitty} --override shell=${lib.getExe pkgs.nushell}"
           "SUPER,q,killclient"
           "SUPER,f,togglemaximizescreen"
           "SUPER,g,togglefullscreen"
