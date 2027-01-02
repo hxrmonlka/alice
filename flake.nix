@@ -92,6 +92,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.rust-overlay.follows = "rust-overlay";
     };
+    ardia-flake.url = "https://flakehub.com/f/Forrest-O/ardia-flake/0.1.22";
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake {inherit inputs;} (inputs.import-tree ./modules);
