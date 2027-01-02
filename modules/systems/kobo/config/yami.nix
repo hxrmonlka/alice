@@ -178,7 +178,7 @@
 
           case "''${1:-}" in
             base)
-              xbps-install -Sy niri xwayland-satellite xdg-desktop-portal xdg-desktop-portal-gnome xdg-desktop-portal-gtk gnome-keyring greetd dbus polkit pipewire wireplumber kitty
+              xbps-install -Sy niri xwayland-satellite xdg-desktop-portal xdg-desktop-portal-gnome xdg-desktop-portal-gtk gnome-keyring greetd dbus polkit pipewire wireplumber
               test -u /usr/bin/unix_chkpwd
               install -Dm644 ${pamLink} /etc/runit/core-services/91-kobo-nix-pam.sh
               . /etc/runit/core-services/91-kobo-nix-pam.sh
